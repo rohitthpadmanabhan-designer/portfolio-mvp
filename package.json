@@ -1,0 +1,22 @@
+{
+  "name": "rohitth-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json",
+    "build": "pnpm check && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bits-ui": "latest",
+    "svelte": "latest"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "latest",
+    "svelte-check": "latest",
+    "typescript": "~6.0.0",
+    "vite": "latest"
+  }
+}

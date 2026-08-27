@@ -1,0 +1,42 @@
+---
+description: Project conventions for the Rohitth portfolio
+alwaysApply: true
+---
+
+# Rohitth portfolio conventions
+
+Read `README.md`, `docs/design-system.md`, and `docs/roadmap.md` before making structural or visual changes.
+
+## Technology
+
+- Use Svelte 5, TypeScript, Vite, and plain CSS.
+- Use modern Svelte runes syntax for new component state and props.
+- Prefer native semantic HTML. Use Bits UI only for complex accessible primitives such as dialogs, popovers, selects, comboboxes, and focus-managed menus.
+- Do not add shadcn-svelte, Base UI, Radix UI, Tailwind, or another component system.
+- Use pnpm and keep `pnpm-lock.yaml` committed.
+- Do not add Tailwind or a component library unless explicitly requested.
+- Run `pnpm build` before completing implementation work.
+
+## Architecture
+
+- Keep reusable UI in `src/components`.
+- Keep repeated content and navigation models in `src/data`.
+- Keep page composition thin and readable.
+- Prefer focused components over large generated Figma markup.
+- Add routing only when another working page requires it.
+
+## Design fidelity
+
+- Treat the linked Figma file as the visual source of truth.
+- Reuse tokens from `src/styles.css`; extend the token set deliberately.
+- Preserve the 648px desktop content rail unless a referenced screen specifies otherwise.
+- Use exact committed Figma assets from `public/assets` rather than approximating brand marks or icons.
+- Download and commit any newly referenced Figma assets because temporary export URLs expire.
+
+## Quality
+
+- Maintain semantic HTML and accessible names for icon-only controls.
+- Support desktop and mobile layouts.
+- Preserve visible keyboard focus and reduced-motion support.
+- Avoid absolute positioning for primary page layout.
+- Do not commit `dist`, `node_modules`, TypeScript build caches, or generated Vite config output.

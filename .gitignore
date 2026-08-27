@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Production output
+dist/
+
+# TypeScript build cache and generated config output
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+pnpm-debug.log*
+npm-debug.log*
