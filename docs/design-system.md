@@ -50,7 +50,7 @@ Radius scale: `6px`, `10px`, and `16px`.
 - `Dock`: persistent primary navigation and Ask Ro action
 - `IconButton`: accessible dock icon primitive
 
-Keep page content in `App.svelte`, reusable interface behavior in `components`, and repeated content models in `data`.
+Keep route composition in `src/routes`, reusable interface behavior in `src/components`, and repeated content models in `src/data`.
 
 ## Primitive policy
 
@@ -62,7 +62,7 @@ Keep page content in `App.svelte`, reusable interface behavior in `components`, 
 
 ## Asset policy
 
-The current brand, client, social, theme, and navigation assets are exact Figma exports stored in `public/assets`.
+The current brand, client, social, theme, and navigation assets are exact Figma exports stored in `static/assets`.
 
 - Preserve the exported files when refactoring components.
 - Add descriptive filenames for new exports.

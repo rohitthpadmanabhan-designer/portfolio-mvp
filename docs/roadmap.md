@@ -1,14 +1,14 @@
 # Continuation roadmap
 
-The current repository implements the Home foundation only. The Figma file also contains in-progress Work, About, Thoughts/Experiments, gallery, and other content frames.
+The current repository implements the Home foundation on SvelteKit. The Figma file also contains in-progress Work, About, Thoughts/Experiments, gallery, and other content frames.
 
 ## Recommended order
 
-1. Introduce routing once a second real page is implemented.
+1. Build the Work index as the second real route.
 2. Convert the dock items from buttons to route-aware links.
 3. Extract a shared page header variant for secondary pages.
 4. Move portfolio copy and project entries into typed files under `src/data`.
-5. Build the Work index and reusable project-card component.
+5. Add a reusable project-card component.
 6. Build About and long-form content primitives.
 7. Connect the Ask Ro action only after its interaction and data boundaries are defined.
 8. Add unit/component tests when reusable behavior expands.

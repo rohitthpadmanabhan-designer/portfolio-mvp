@@ -1,8 +1,13 @@
 <script lang="ts">
-  import ClientGrid from './components/ClientGrid.svelte'
-  import Dock from './components/Dock.svelte'
-  import SiteHeader from './components/SiteHeader.svelte'
+  import ClientGrid from '../components/ClientGrid.svelte'
+  import Dock from '../components/Dock.svelte'
+  import SiteHeader from '../components/SiteHeader.svelte'
 </script>
+
+<svelte:head>
+  <title>Rohitth — Product Designer</title>
+  <meta name="description" content="Rohitth — Product Designer and Founder" />
+</svelte:head>
 
 <div class="app-shell">
   <main class="content-rail">

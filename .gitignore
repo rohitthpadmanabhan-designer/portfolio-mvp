@@ -3,6 +3,7 @@ node_modules/
 
 # Production output
 dist/
+.svelte-kit/
 
 # TypeScript build cache and generated config output
 *.tsbuildinfo

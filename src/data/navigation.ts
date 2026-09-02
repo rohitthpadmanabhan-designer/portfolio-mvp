@@ -1,6 +1,6 @@
 export const navigation = [
-  { label: 'Home', icon: '/assets/home.svg', active: true },
-  { label: 'Work', icon: '/assets/pen.svg' },
+  { label: 'Home', icon: '/assets/home.svg', href: '/' },
+  { label: 'Work', icon: '/assets/pen.svg', href: '/work' },
   { label: 'About', icon: '/assets/user.svg' },
   { label: 'Thoughts', icon: '/assets/draft.svg' },
   { label: 'Experiments', icon: '/assets/shapes.svg' },
