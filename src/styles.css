@@ -56,7 +56,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--page); }
+html { background: var(--page); scroll-behavior: smooth; scroll-padding-bottom: 120px; }
 body { margin: 0; min-width: 320px; background: var(--page); color: var(--text); }
 button, a { font: inherit; }
 button { color: inherit; }
@@ -74,6 +74,30 @@ button { color: inherit; }
 .follow-link img { display: block; width: 20px; height: 20px; }
 .follow-link:hover { color: var(--text); }
 .follow-link:active { transform: scale(.97); }
+.site-header-about { gap: 36px; }
+.site-header-about { gap: 36px; }
+.about-heading { display: grid; gap: 16px; margin-top: -4px; }
+.about-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; }
+.about-cta p { color: var(--text); font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -.011em; }
+.brand-badge { height: 30px; flex: 0 0 auto; display: grid; place-items: center; padding: 8px; overflow: hidden; border: .5px solid var(--badge-border); border-radius: 6px; background: var(--badge-background); }
+.brand-badge[data-tone='feature'] { --badge-background: color-mix(in srgb, #7d52f4 14%, #171717); --badge-border: #7d52f4; }
+.brand-badge[data-tone='warning'] { --badge-background: color-mix(in srgb, #fa7319 16%, #171717); --badge-border: #fa7319; }
+.brand-badge[data-tone='information'] { --badge-background: color-mix(in srgb, #335cff 14%, #171717); --badge-border: #335cff; }
+.brand-badge[data-tone='highlighted'] { --badge-background: color-mix(in srgb, #fb4ba3 16%, #171717); --badge-border: #fb4ba3; }
+.brand-badge[data-tone='stable'] { --badge-background: color-mix(in srgb, #22d3bb 14%, #171717); --badge-border: #22d3bb; }
+.brand-badge[data-tone='away'] { --badge-background: color-mix(in srgb, #f6b51e 12%, #171717); --badge-border: #f6b51e; }
+.brand-logo { display: block; line-height: 0; }
+.brand-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-logo img.brand-logo-light { display: none; }
+:root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='feature'] { --badge-background: #efebff; --badge-border: #7d52f4; }
+:root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='warning'] { --badge-background: #fff3eb; --badge-border: #fa7319; }
+:root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='information'] { --badge-background: #ebf1ff; --badge-border: #335cff; }
+:root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='highlighted'] { --badge-background: #ffebf4; --badge-border: #fb4ba3; }
+:root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='stable'] { --badge-background: #e4fbf8; --badge-border: #22d3bb; }
+:root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='away'] { --badge-background: #fffaeb; --badge-border: #f6b51e; }
+:root[data-theme='light'] .experience-item .brand-logo img.brand-logo-dark { display: none; }
+:root[data-theme='light'] .experience-item .brand-logo img.brand-logo-light { display: block; }
+.status-success { border: 0; background: color-mix(in srgb, var(--success) 10%, transparent); color: #1daf61; gap: 2px; }
 .social-links { display: flex; gap: 16px; }
 .social-links a { display: grid; place-items: center; width: 20px; height: 20px; opacity: .66; transition: opacity var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard); }
 .social-links a:hover { opacity: 1; transform: translateY(-1px); }
@@ -135,10 +159,10 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 :root[data-theme='light'] .client-logo-light { display: block !important; }
 :root[data-theme='light'] .icon-button img { filter: none; }
 :root[data-theme='light'] .icon-button[data-active] img { filter: invert(1); }
-
 @media (max-width: 720px) {
   .app-shell { padding: 24px 20px 124px; }
   .site-header { gap: 28px; }
+  .about-heading { margin-top: 0; }
   .intro-row { align-items: flex-start; gap: 16px; }
   h1 { font-size: 28px; line-height: 36px; }
   .clients h2 { padding-inline: 12px; font-size: 11px; }
@@ -155,6 +179,7 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 
 @media (max-width: 440px) {
   .intro-row { flex-wrap: wrap; }
+  .about-cta { flex-wrap: wrap; }
   .theme-toggle { width: 96px; }
   .work-grid { grid-template-columns: 1fr; }
   .client-grid { grid-template-columns: repeat(2, 1fr); }
