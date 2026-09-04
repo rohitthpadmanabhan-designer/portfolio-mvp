@@ -22,11 +22,11 @@ This document records the decisions extracted from the Figma Home frame so futur
 | Extra-small label | Geist | 12 / 16 | 500 |
 | Section label | Geist Mono | 14 / 20 | 500 |
 
-Fonts are currently imported in `src/styles.css`. If self-hosting is introduced, keep the CSS family names unchanged.
+Fonts are currently imported in `src/app/globals.css`. If self-hosting is introduced, keep the CSS family names unchanged.
 
 ## Core tokens
 
-Tokens live on `:root` in `src/styles.css`.
+Portfolio tokens live on `:root` in `src/app/portfolio-base.css`. `src/app/globals.css` maps the shadcn tokens to that visual system.
 
 | Token | Dark value | Intent |
 | --- | --- | --- |
@@ -44,25 +44,25 @@ Radius scale: `6px`, `10px`, and `16px`.
 
 ## Component boundaries
 
-- `SiteHeader.svelte`: identity, social links, availability, theme control, and intro copy
+- `site-header.tsx`: identity, social links, availability, theme control, and intro copy
 - `ThemeToggle`: local light/dark theme interaction
 - `ClientGrid`: section label and client-logo grid
-- `Dock`: persistent primary navigation and Ask Ro action
-- `IconButton`: accessible dock icon primitive
+- `Dock`: route-aware navigation, tooltips, and proximity magnification
+- `ExperienceAccordion`: shadcn/Base UI accordion with the portfolio row design
 
-Keep route composition in `src/routes`, reusable interface behavior in `src/components`, and repeated content models in `src/data`.
+Keep route composition in `src/app`, reusable interface behavior in `src/components`, and repeated content models in `src/data`.
 
 ## Primitive policy
 
 - Native semantic HTML is the default foundation.
-- Bits UI is the only approved headless primitive dependency.
-- Use Bits UI when keyboard behavior, focus management, portals, or ARIA state is difficult to implement reliably with native HTML.
-- Do not add shadcn-svelte, Base UI, Radix UI, Tailwind, or another component system.
-- Style Bits UI primitives with the existing AlignUI-derived CSS tokens.
+- Use the installed shadcn/Base UI components when keyboard behavior, focus management, portals, or ARIA state is difficult to implement reliably with native HTML.
+- Do not introduce a second component system.
+- Preserve the existing portfolio tokens and exact Figma asset treatment when composing library primitives.
+- Use Motion for React and the shared values in `src/lib/motion.ts` for animation.
 
 ## Asset policy
 
-The current brand, client, social, theme, and navigation assets are exact Figma exports stored in `static/assets`.
+The current brand, client, social, theme, and navigation assets are exact Figma exports stored in `public/assets`.
 
 - Preserve the exported files when refactoring components.
 - Add descriptive filenames for new exports.

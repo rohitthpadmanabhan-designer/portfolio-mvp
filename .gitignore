@@ -4,11 +4,14 @@ node_modules/
 # Production output
 dist/
 .svelte-kit/
+.next/
+out/
 
 # TypeScript build cache and generated config output
 *.tsbuildinfo
 vite.config.js
 vite.config.d.ts
+next-env.d.ts
 
 # Local environment
 .env

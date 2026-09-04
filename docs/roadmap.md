@@ -1,17 +1,14 @@
 # Continuation roadmap
 
-The current repository implements the Home foundation on SvelteKit. The Figma file also contains in-progress Work, About, Thoughts/Experiments, gallery, and other content frames.
+The repository now uses Next.js App Router. Home, Work, About, and Thoughts are implemented; their visual system and content were preserved during the migration.
 
 ## Recommended order
 
-1. Build the Work index as the second real route.
-2. Convert the dock items from buttons to route-aware links.
-3. Extract a shared page header variant for secondary pages.
-4. Move portfolio copy and project entries into typed files under `src/data`.
-5. Add a reusable project-card component.
-6. Build About and long-form content primitives.
-7. Connect the Ask Ro action only after its interaction and data boundaries are defined.
-8. Add unit/component tests when reusable behavior expands.
+1. Review the migrated pages before publishing.
+2. Continue Thoughts as its own route; decide its content model before adding a CMS.
+3. Connect real social and case-study destinations when supplied.
+4. Define Experiments, Gallery, and Listening behavior before implementing those routes.
+5. Add automated component and route tests as reusable behavior expands.
 
 ## Before implementing a Figma screen
 
@@ -24,7 +21,8 @@ The current repository implements the Home foundation on SvelteKit. The Figma fi
 ## Known placeholders
 
 - Social links currently use local hash URLs.
-- Dock controls are visual foundations and do not navigate yet.
-- Theme preference is not persisted between sessions.
-- Ask Ro has no attached product behavior.
+- Home, Work, About, and Thoughts dock items navigate; Experiments, Gallery, and Listening are placeholders.
+- Theme preference is persisted locally.
+- Thoughts suggestion submission is a front-end prototype and has no backend persistence.
+- Work cards still use hash destinations.
 - Portfolio content is currently static and can later move to a CMS or local content layer.

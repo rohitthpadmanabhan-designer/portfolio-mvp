@@ -4,11 +4,11 @@ A minimal personal portfolio built from the in-progress Figma design.
 
 ## Stack
 
-- SvelteKit 2 and Svelte 5
+- Next.js App Router and React
 - TypeScript
-- Vite
-- Bits UI for complex accessible primitives
-- Plain CSS with project-level design tokens
+- Motion for React
+- shadcn/ui with Base UI accessible primitives
+- Tailwind CSS v4 plus the preserved portfolio CSS and design tokens
 - pnpm
 
 ## Getting started
@@ -18,16 +18,17 @@ pnpm install
 pnpm dev
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173`.
+Open `http://127.0.0.1:5173`.
 
-This is a SvelteKit application and needs the development server; there is no standalone `index.html` entry point.
+This is a Next.js application with Home, Work, About, and Thoughts routes.
 
 ## Commands
 
 ```bash
 pnpm dev       # Start the development server
+pnpm lint      # Check source quality
 pnpm build     # Type-check and create a production build
-pnpm preview   # Preview the production build
+pnpm start     # Serve the production build on port 3000
 ```
 
 ## Project structure
@@ -36,27 +37,33 @@ pnpm preview   # Preview the production build
 .
 ├── .cursor/rules/       Cursor project guidance
 ├── docs/                Design and implementation notes
-├── static/assets/       Local exports from Figma
+├── public/assets/       Local exports from Figma
 ├── src/
 │   ├── components/      Reusable interface components
 │   ├── data/            Navigation and future content data
-│   ├── routes/          SvelteKit pages and layouts
-│   ├── app.html         SvelteKit document template
-│   └── styles.css       Tokens, global styles, and component styles
+│   └── app/             App Router pages, layout, and portfolio CSS
 ├── package.json
-├── svelte.config.js
-└── vite.config.ts
+├── components.json      shadcn configuration
+└── next.config.ts
 ```
 
 ## Design source
 
 - Figma file: [Portfolio — Minimal](https://www.figma.com/design/nM7eoKE0XkUYemC361A4bA/Portfolio---Minimal?node-id=15-4)
-- Implemented reference frames: Home (`24:11`) and Work (`123:3617`)
+- Implemented routes: Home, Work, About, and Thoughts
 - Current design notes: [docs/design-system.md](docs/design-system.md)
 - Continuation plan: [docs/roadmap.md](docs/roadmap.md)
 
-All Figma icons and logos used by the current screen are committed under `static/assets`. Do not replace these with approximations.
+All Figma icons and logos used by the current screen are committed under `public/assets`. Do not replace these with approximations.
 
 ## UI dependency rule
 
-Use semantic HTML and native browser controls first. Use Bits UI only for complex behavior such as dialogs, popovers, comboboxes, selects, and focus-managed menus. AlignUI remains the visual reference; it is not a runtime dependency.
+Use semantic HTML first. Use the installed shadcn/Base UI components for complex accessible behavior, and Motion for React for interaction animation. Preserve the custom portfolio visual system rather than adopting library defaults.
+
+## Migration and deployment
+
+The Svelte safety checkpoint is `archive/svelte-pre-next` at `0dbe9af`. The Next.js migration lives on `feat/next-migration`.
+
+For Vercel, use the Next.js framework preset, root `./`, build command `pnpm build`, and the framework-default output directory. Do not retain the former `vite build` or `dist` overrides. The production domain remains `rohitthux.com`; publishing is a separate approval step.
+
+See [docs/next-migration.md](docs/next-migration.md) for validation, remaining placeholders, and rollback guidance.
