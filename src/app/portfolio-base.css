@@ -72,7 +72,14 @@ button { color: inherit; }
 .follow-link img { display: block; width: 20px; height: 20px; }
 .follow-link:hover { color: var(--text); }
 .follow-link:active { transform: scale(.97); }
-.site-header-about { gap: 36px; }
+.home-actions { height: 36px; display: flex; align-items: stretch; gap: 16px; }
+.home-action { height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 2px; padding: 6px; overflow: hidden; border-radius: 8px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -.006em; text-decoration: none; transition: transform var(--motion-duration-fast) var(--motion-ease-standard), filter var(--motion-duration-fast) var(--motion-ease-standard); }
+.home-action span { padding-inline: 4px; white-space: nowrap; }
+.home-action svg { width: 20px; height: 20px; stroke-width: 1.7; }
+.home-action:hover { filter: brightness(1.06); }
+.home-action:active { transform: scale(.97); }
+.home-action-primary { width: 116px; border: 1px solid transparent; background: #ebebeb; color: #171717; }
+.home-action-secondary { width: 95px; border: 1px solid var(--stroke-soft); background: var(--page); color: var(--text-muted); box-shadow: 0 1px 2px rgba(10,13,20,.03); }
 .site-header-about { gap: 36px; }
 .about-heading { display: grid; gap: 16px; margin-top: -4px; }
 .about-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; }
@@ -110,6 +117,7 @@ button { color: inherit; }
 .theme-toggle button:active { transform: scale(.92); }
 .theme-toggle button.selected { background: var(--page); opacity: 1; box-shadow: 0 2px 4px rgba(14,18,27,.03), 0 6px 10px rgba(14,18,27,.06); }
 .theme-toggle img { display: block; width: 20px; height: 20px; }
+.site-header-home .intro-copy { margin-top: -4px; }
 .intro-copy { display: grid; gap: 8px; }
 h1, p, h2 { margin: 0; }
 h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
@@ -141,11 +149,17 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 .work-card:hover,
 .work-card:focus-visible { box-shadow: 0 16px 36px rgba(0, 0, 0, .14); }
 .work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.dock { position: fixed; z-index: 10; left: 50%; bottom: max(32px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: flex-end; gap: 8px; height: 56px; padding: 8px; border-radius: 16px; background: var(--dock-background); }
+.dock { position: fixed; z-index: 10; left: 50%; bottom: max(80px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: 458px; height: 56px; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 16px; background: var(--dock-background); }
 .icon-button { width: 100%; height: 100%; display: grid; place-items: center; padding: 10px; border: 1px solid var(--stroke-soft); border-radius: 10px; background: var(--page); color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgba(10,13,20,.03); cursor: pointer; transition: background-color var(--motion-duration-fast) var(--motion-ease-standard), border-color var(--motion-duration-fast) var(--motion-ease-standard); }
 .icon-button[data-active] { border-color: var(--accent-stroke); background: var(--accent); }
 .icon-button img { display: block; width: 100%; height: 100%; filter: invert(1); opacity: 1; }
 .icon-button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.dock-divider-item { position: relative; flex: 0 0 0; width: 0; height: 40px; }
+.dock-divider { position: absolute; left: 50%; top: 50%; display: block; width: 40px; height: .5px; transform: translate(-50%, -50%) rotate(90deg); opacity: .34; }
+.ask-ro { width: 98px; height: 40px; display: inline-flex; flex: 0 0 98px; align-items: center; justify-content: center; gap: 4px; padding: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.6); border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,.12), transparent), var(--surface-raised); color: #fff; box-shadow: 0 0 0 1px rgba(113,51,10,.04), 0 1px 1px -.5px rgba(113,51,10,.04), 0 3px 3px -1.5px rgba(113,51,10,.04), 0 6px 6px -3px rgba(113,51,10,.04), 0 10px 10px -5px rgba(113,51,10,.04), 0 20px 20px -10px rgba(113,51,10,.04), inset 0 -1px 1px -.5px rgba(113,51,10,.04); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -.006em; white-space: nowrap; cursor: pointer; transition: transform var(--motion-duration-fast) var(--motion-ease-standard), filter var(--motion-duration-fast) var(--motion-ease-standard); }
+.ask-ro:hover { filter: brightness(1.08); }
+.ask-ro:active { transform: scale(.97); }
+.ask-ro img { display: block; width: 20px; height: 20px; filter: invert(1); }
 .dock-tooltip { z-index: 50; padding: 4px 8px; border-radius: 6px; background: var(--tooltip-background); color: var(--tooltip-foreground); box-shadow: 0 4px 12px rgba(0, 0, 0, .16); font-size: 12px; font-weight: 500; line-height: 16px; animation: tooltip-in var(--motion-duration-fast) var(--motion-ease-enter); }
 .dock-tooltip-arrow { color: var(--tooltip-background); line-height: 0; }
 .dock-tooltip-arrow svg { display: block; }
@@ -157,6 +171,8 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 :root[data-theme='light'] .client-logo-light { display: block !important; }
 :root[data-theme='light'] .icon-button img { filter: none; }
 :root[data-theme='light'] .icon-button[data-active] img { filter: invert(1); }
+:root[data-theme='light'] .home-action-primary { background: #171717; color: #fff; }
+:root[data-theme='light'] .ask-ro { background: linear-gradient(180deg, rgba(255,255,255,.12), transparent), #fa7319; }
 @media (max-width: 720px) {
   .app-shell { padding: 24px 20px 124px; }
   .site-header { gap: 28px; }
@@ -166,7 +182,7 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
   .clients h2 { padding-inline: 12px; font-size: 11px; }
   .client-cell { height: 84px; }
   .client-cell .client-logo { max-width: 92px; max-height: 26px; }
-  .dock { max-width: calc(100vw - 24px); overflow-x: auto; gap: 6px; }
+  .dock { bottom: max(24px, env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); overflow-x: auto; gap: 6px; }
   .icon-button { flex: 0 0 40px; }
   .work-grid { gap: 16px; }
   .work-card-media { height: 140px; }

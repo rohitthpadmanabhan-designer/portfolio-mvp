@@ -21,5 +21,9 @@ function DockItem({ item, active, mouseX }: { item: (typeof navigation)[number];
 
 export function Dock() {
   const pathname = usePathname(); const mouseX = useMotionValue(Number.POSITIVE_INFINITY); const reduce = useReducedMotion();
-  return <nav className="dock" aria-label="Primary navigation" onMouseMove={event => { if (!reduce) mouseX.set(event.clientX); }} onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}>{navigation.map(item => { const href = "href" in item ? item.href : undefined; const active = !!href && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)); return <DockItem key={item.label} item={item} active={active} mouseX={mouseX} />; })}</nav>;
+  return <nav className="dock" aria-label="Primary navigation" onMouseMove={event => { if (!reduce) mouseX.set(event.clientX); }} onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}>
+    {navigation.map(item => { const href = "href" in item ? item.href : undefined; const active = !!href && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)); return <DockItem key={item.label} item={item} active={active} mouseX={mouseX} />; })}
+    <span className="dock-divider-item" aria-hidden="true"><img className="dock-divider" src="/assets/dock-divider.svg" alt="" /></span>
+    <button className="ask-ro" type="button"><span>Ask Ro</span><img src="/assets/sparkle.svg" alt="" width="20" height="20" /></button>
+  </nav>;
 }
