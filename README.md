@@ -8,8 +8,9 @@ A minimal personal portfolio built from the in-progress Figma design.
 - TypeScript
 - Motion for React
 - shadcn/ui with Base UI accessible primitives
-- Tailwind CSS v4 plus the preserved portfolio CSS and design tokens
+- Tailwind CSS v4 plus shadcn/ReUI tokens and the preserved portfolio CSS
 - pnpm
+- ReUI registry (`@reui`) for extra primitives and examples
 
 ## Getting started
 
@@ -20,7 +21,7 @@ pnpm dev
 
 Open `http://127.0.0.1:5173`.
 
-This is a Next.js application with Home, Work, About, and Thoughts routes.
+This is a Next.js application with Home, Work, About, and Thoughts routes. The component catalog is `http://127.0.0.1:5173/design-system`.
 
 ## Commands
 
@@ -41,7 +42,7 @@ pnpm start     # Serve the production build on port 3000
 ├── src/
 │   ├── components/      Reusable interface components
 │   ├── data/            Navigation and future content data
-│   └── app/             App Router pages, layout, and portfolio CSS
+│   ├── app/             App Router pages, layout, tokens, and portfolio CSS
 ├── package.json
 ├── components.json      shadcn configuration
 └── next.config.ts
@@ -58,7 +59,7 @@ All Figma icons and logos used by the current screen are committed under `public
 
 ## UI dependency rule
 
-Use semantic HTML first. Use the installed shadcn/Base UI components for complex accessible behavior, and Motion for React for interaction animation. Preserve the custom portfolio visual system rather than adopting library defaults.
+Use semantic HTML first. Use the installed shadcn/Base UI components (and ReUI registry items) for complex accessible behavior, and Motion for React for interaction animation. Preserve the custom portfolio visual system on product routes rather than adopting library defaults.
 
 ## Migration and deployment
 

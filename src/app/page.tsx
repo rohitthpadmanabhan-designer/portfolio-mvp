@@ -1,5 +1,5 @@
 import { ClientGrid } from "@/components/client-grid";
-import { Dock } from "@/components/dock";
+import { HomeActions } from "@/components/home-actions";
 import { SiteHeader } from "@/components/site-header";
 
 export default function HomePage() {
@@ -8,5 +8,5 @@ export default function HomePage() {
     <p>Each chapter changed what I pay attention to: the <strong>people</strong> using the product, the <strong>business</strong> behind it, and the <strong>decisions</strong> that hold everything together.</p>
     <p>This portfolio brings those chapters together through selected work, ongoing experiments, and thoughts I&apos;m still exploring.</p>
     <p>If this way of thinking could help your team, let&apos;s talk.</p>
-  </section></main><Dock /></div>;
+  </section><HomeActions /></main></div>;
 }

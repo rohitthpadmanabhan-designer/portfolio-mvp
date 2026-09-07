@@ -28,7 +28,7 @@ Read `README.md`, `docs/design-system.md`, and `docs/roadmap.md` before making s
 ## Design fidelity
 
 - Treat the linked Figma file as the visual source of truth.
-- Reuse tokens from `src/app/portfolio-base.css` and the shadcn mapping in `src/app/globals.css`; extend them deliberately.
+- Reuse tokens from `src/app/portfolio-base.css`, `src/app/tokens/`, and the shadcn mapping in `src/app/globals.css`; extend them deliberately.
 - Preserve the 648px desktop content rail unless a referenced screen specifies otherwise.
 - Use exact committed Figma assets from `public/assets` rather than approximating brand marks or icons.
 - Download and commit any newly referenced Figma assets because temporary export URLs expire.
