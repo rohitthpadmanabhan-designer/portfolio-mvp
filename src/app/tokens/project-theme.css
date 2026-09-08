@@ -1,0 +1,65 @@
+/* This project's brand overlay.
+   Maps shadcn + ReUI semantic tokens onto portfolio-base.css.
+   Other products: omit this import and let the active shadcn preset drive color. */
+
+:root,
+:root.dark,
+:root:not([data-theme="light"]) {
+  --background: var(--page);
+  --foreground: var(--text);
+  --card: var(--surface-soft);
+  --card-foreground: var(--text);
+  --popover: var(--page);
+  --popover-foreground: var(--text);
+  --primary: var(--text);
+  --primary-foreground: var(--page);
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--text-muted);
+  --muted: var(--surface-soft);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--text);
+  --border: var(--stroke);
+  --input: var(--stroke-soft);
+  --ring: var(--accent);
+  --destructive-foreground: var(--color-red-400);
+  --info: var(--color-violet-400);
+  --info-foreground: var(--color-violet-200);
+  --success-foreground: #062816;
+  --warning: var(--color-yellow-400);
+  --warning-foreground: var(--color-yellow-200);
+  --invert: var(--surface-raised);
+  --invert-foreground: var(--text);
+}
+
+:root[data-theme="light"] {
+  --background: var(--page);
+  --foreground: var(--text);
+  --card: var(--surface-soft);
+  --card-foreground: var(--text);
+  --popover: var(--page);
+  --popover-foreground: var(--text);
+  --primary: var(--text);
+  --primary-foreground: var(--page);
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--text-muted);
+  --muted: var(--surface-soft);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--text);
+  --border: var(--stroke);
+  --input: var(--stroke-soft);
+  --ring: var(--accent);
+  --destructive-foreground: var(--color-red-800);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-900);
+  --success-foreground: #062816;
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-900);
+  --invert: var(--text);
+  --invert-foreground: var(--page);
+}
+
+/* Brand orange stays on --accent for portfolio CSS.
+   Tailwind `accent` utilities use the surface token so hover fills are not orange. */
+@theme inline {
+  --color-accent: var(--surface-soft);
+}
