@@ -4,13 +4,15 @@ import { Dock } from "@/components/dock";
 import { ThemeProvider } from "@/components/theme-toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+const siteUrl = process.env.NODE_ENV === "production"
+  ? "https://rohitth.space"
   : "http://127.0.0.1:5173";
+
+const siteTitle = "rohitth.space — How Rohitth thinks, designs, and builds";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Rohitth — Product Designer", template: "%s — Rohitth" },
+  title: { default: siteTitle, template: "%s — rohitth.space" },
   description: "Rohitth — Product Designer and Founder",
   icons: {
     icon: [
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "400x400", type: "image/png" }],
   },
   openGraph: {
-    title: "Rohitth — Product Designer",
+    title: siteTitle,
     description: "Rohitth — Product Designer and Founder",
     images: [
       {
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rohitth — Product Designer",
+    title: siteTitle,
     description: "Rohitth — Product Designer and Founder",
     images: ["/assets/og-cover.png"],
   },
