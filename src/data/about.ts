@@ -19,6 +19,7 @@ export type TimelineItem = {
   period: string
   role: string
   logo?: string
+  lightLogo?: string
   logoWidth?: number
   logoHeight?: number
   tone?: BrandTone
@@ -200,8 +201,8 @@ export const experience: ExperienceItem[] = [
 ]
 
 export const internships: TimelineItem[] = [
-  { period: 'SEP 2021 - NOV 2021', role: 'Visual Design Intern', logo: '/assets/about/logo-kissflow.png', logoWidth: 48, logoHeight: 16, tone: 'feature' },
-  { period: 'NOV 2020 - MAY 2021', role: 'UI/UX Design Intern', logo: '/assets/about/logo-intern.png', logoWidth: 28, logoHeight: 12, tone: 'warning' },
+  { period: 'SEP 2021 - NOV 2021', role: 'Visual Design Intern', logo: '/assets/about/logo-kissflow.png', lightLogo: '/assets/about/logo-kissflow-light.svg', logoWidth: 48, logoHeight: 16, tone: 'feature' },
+  { period: 'NOV 2020 - MAY 2021', role: 'UI/UX Design Intern', logo: '/assets/about/logo-intern.png', lightLogo: '/assets/about/logo-intern-light.png', logoWidth: 28, logoHeight: 12, tone: 'warning' },
 ]
 
 export const certifications: TimelineItem[] = [

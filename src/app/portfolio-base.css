@@ -106,8 +106,8 @@ button { color: inherit; }
 :root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='highlighted'] { --badge-background: #ffebf4; --badge-border: #fb4ba3; }
 :root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='stable'] { --badge-background: #e4fbf8; --badge-border: #22d3bb; }
 :root[data-theme='light'] .brand-badge:not(.badge-locked)[data-tone='away'] { --badge-background: #fffaeb; --badge-border: #f6b51e; }
-:root[data-theme='light'] .experience-item .brand-logo img.brand-logo-dark { display: none; }
-:root[data-theme='light'] .experience-item .brand-logo img.brand-logo-light { display: block; }
+:root[data-theme='light'] .brand-logo img.brand-logo-dark { display: none; }
+:root[data-theme='light'] .brand-logo img.brand-logo-light { display: block; }
 .social-links { display: flex; gap: 16px; }
 .social-links a { display: grid; place-items: center; width: 20px; height: 20px; opacity: .66; transition: opacity var(--motion-duration-fast) var(--motion-ease-standard); }
 .social-links a:hover { opacity: 1; }
