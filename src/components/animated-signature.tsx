@@ -33,7 +33,9 @@ export function AnimatedSignature() {
   useEffect(() => {
     if (!svg || !scope.current) return;
 
-    const paths = [...scope.current.querySelectorAll<SVGPathElement>("path")];
+    const paths = Array.from(scope.current.querySelectorAll("path")).filter(
+      (node): node is SVGPathElement => node instanceof SVGPathElement,
+    );
     if (paths.length === 0) return;
 
     paths.forEach((path) => path.setAttribute("pathLength", "1"));
