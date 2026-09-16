@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Dock } from "@/components/dock";
 import { SiteHeader } from "@/components/site-header";
 import { SuggestionForm } from "@/components/suggestion-form";
 
@@ -13,4 +12,4 @@ export default function ThoughtsPage() { return <div className="app-shell though
   <section className="thought-list" aria-labelledby="recent-writings"><h2 id="recent-writings">Recent Writings</h2><div className="thought-rows">{writings.map(item => <article className="thought-row" key={item.title}><h3>{item.title}</h3><p>{item.meta}</p></article>)}</div></section>
   <section className="thought-list" aria-labelledby="recent-reading"><h2 id="recent-reading">Recent Reading</h2><div className="thought-rows">{reading.map(item => <article className="thought-row" key={item.title}><h3>{item.title}</h3><p className={item.complete ? "complete" : ""}>{item.meta}</p></article>)}</div></section>
   <section className="suggestion-section" aria-labelledby="suggestion-title"><h2 id="suggestion-title">Want to write something specific or suggest me a read?</h2><SuggestionForm /></section><p className="closing-statement">Understand deeply. <strong>Design</strong> only what matters.</p>
-  </div></main><Dock /></div>; }
+  </div></main></div>; }
