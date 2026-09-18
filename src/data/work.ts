@@ -3,7 +3,7 @@ export const workProjects = [
     slug: 'rocketlane-governence-agent',
     title: 'Rocketlane — Project Governing Agent',
     description: 'An agentic UX case study about resolving cascading governance conflicts without overstepping human authority.',
-    image: '/assets/work/rocketlane/section-image-1-fg.png',
+    image: 'https://rocketlane-governance-case-study.vercel.app/figma/case-study/section-image-1-fg.png',
     imageAlt: 'Rocketlane project canvas and Nitro governance agent interface',
     imageFit: 'centered' as const,
     href: '/rocketlane-governence-agent',
