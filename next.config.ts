@@ -16,14 +16,6 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
-          source: "/rocketlane-governence-agent",
-          destination: `${rocketlaneOrigin}/`,
-        },
-        {
-          source: "/rocketlane-governence-agent/:path*",
-          destination: `${rocketlaneOrigin}/:path*`,
-        },
-        {
           source: "/_next/image",
           has: [
             {
@@ -34,8 +26,24 @@ const nextConfig: NextConfig = {
           ],
           destination: `${rocketlaneOrigin}/_next/image?url=:rocketlaneImage`,
         },
+        {
+          source: "/_next/static/:path*",
+          has: [
+            {
+              type: "header",
+              key: "referer",
+              value: ".*rocketlane-governence-agent.*",
+            },
+          ],
+          destination: `${rocketlaneOrigin}/_next/static/:path*`,
+        },
       ],
-      afterFiles: [],
+      afterFiles: [
+        {
+          source: "/rocketlane-governence-agent/:path*",
+          destination: `${rocketlaneOrigin}/:path*`,
+        },
+      ],
       fallback: [
         {
           source: "/figma/:path*",
