@@ -19,9 +19,9 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://127.0.0.1:5173`.
+Open `http://localhost:5173` (also `http://127.0.0.1:5173`).
 
-This is a Next.js application with Home, Work, About, and Thoughts routes. The component catalog is `http://127.0.0.1:5173/design-system`.
+This is a Next.js application with Home, Work, About, and Thoughts routes. The component catalog is `http://localhost:5173/design-system`.
 
 ## Commands
 
