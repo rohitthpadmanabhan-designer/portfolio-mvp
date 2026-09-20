@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, use, useContext, useEffect, useState, type ReactNode } from "react";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 
 type Theme = "dark" | "light";
@@ -39,6 +39,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   };
 
   return <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>{children}</ThemeContext.Provider>;
+}
+
+export function usePortfolioTheme() {
+  const ctx = use(ThemeContext);
+  if (!ctx) {
+    throw new Error("usePortfolioTheme must be used within ThemeProvider");
+  }
+  return ctx;
 }
 
 export function ThemeToggle() {

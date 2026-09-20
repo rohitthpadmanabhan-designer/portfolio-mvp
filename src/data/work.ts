@@ -13,7 +13,7 @@ export const featuredProjects = [
     description: "AI agents that act when project instructions cause governance conflicts.",
     image: "/assets/work/governance-agents-cover.png",
     imageAlt: "Rocketlane Governance Agent product on a cherry blossom desktop scene",
-    href: "#governance-agent",
+    href: "/work/governance-agent",
   },
 ] as const
 

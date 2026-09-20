@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Dock } from "@/components/dock";
+import { BackNavigationProvider } from "@/components/back-navigation";
 import { ThemeProvider } from "@/components/theme-toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -51,7 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <TooltipProvider delay={250} timeout={100}>
           <ThemeProvider>
-            {children}
+            <BackNavigationProvider>
+              {children}
+            </BackNavigationProvider>
             <Dock />
           </ThemeProvider>
         </TooltipProvider>

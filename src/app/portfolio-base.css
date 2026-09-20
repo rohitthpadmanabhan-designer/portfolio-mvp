@@ -66,6 +66,7 @@ button { color: inherit; }
 .content-rail { width: min(648px, 100%); margin: 0 auto; }
 .site-header { display: grid; gap: 36px; }
 .identity-row, .intro-row { display: flex; align-items: center; justify-content: space-between; }
+.back-swipe-frame { min-height: 100svh; }
 .header-tools { display: flex; align-items: center; gap: 16px; }
 .wordmark-link { display: block; width: 116px; height: 20px; color: inherit; transition: opacity var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard); }
 .wordmark-link:hover { opacity: .72; }
@@ -147,17 +148,13 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 .bio { margin-top: 36px; display: grid; gap: 16px; color: var(--text-muted); font-size: 16px; line-height: 24px; letter-spacing: -.011em; }
 .bio strong { color: var(--text); font-weight: 400; }
 .work-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.work-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 12px; background: var(--surface-soft); color: inherit; text-decoration: none; box-shadow: 0 0 0 rgba(0, 0, 0, 0); transition: background-color var(--motion-duration-standard) var(--motion-ease-standard), box-shadow var(--motion-duration-standard) var(--motion-ease-standard); }
+.work-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 12px; background: var(--surface-soft); color: inherit; text-decoration: none; transform-origin: 50% 50%; }
 .work-card-media { position: relative; height: 166px; overflow: hidden; background: var(--surface-soft); }
-.work-card-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-duration-deliberate) var(--motion-ease-standard); }
+.work-card-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .work-card-copy { display: grid; gap: 4px; min-height: 104px; padding: 24px; }
 .work-card-copy h2,
 .work-card-copy h3 { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -.006em; }
 .work-card-copy p { color: var(--text-muted); font-size: 12px; font-weight: 400; line-height: 16px; }
-.work-card:hover .work-card-image,
-.work-card:focus-visible .work-card-image { transform: scale(1.03); }
-.work-card:hover,
-.work-card:focus-visible { box-shadow: 0 16px 36px rgba(0, 0, 0, .14); }
 .work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .dock { position: fixed; z-index: 40; left: 50%; bottom: max(32px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; height: 56px; display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 16px; background: var(--dock-background); overflow: visible; }
 .dock-item { display: block; flex: 0 0 auto; padding: 0; border: 0; background: transparent; color: inherit; text-decoration: none; }
@@ -218,8 +215,6 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-  .work-card:hover .work-card-image,
-  .work-card:focus-visible .work-card-image { transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
