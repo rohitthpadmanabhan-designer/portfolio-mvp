@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AnimatedSignature } from "@/components/animated-signature";
 import { ExperienceAccordion } from "@/components/experience-accordion";
-import { ScrollFade } from "@/components/scroll-fade";
 import { SiteHeader } from "@/components/site-header";
 import { StackSection } from "@/components/stack-section";
 import { certifications, experience, internships } from "@/data/about";
@@ -14,4 +13,4 @@ export default function AboutPage() { return <div className="app-shell about-she
   <section className="profile-section" aria-labelledby="internships-title"><h2 id="internships-title">Internships</h2><div className="timeline-list">{internships.map(item => <article className="timeline-row" key={`${item.period}-${item.role}`}><p className="period">{item.period}</p><div className="timeline-detail intern-detail"><div className="role-and-badge"><p>{item.role}</p>{item.logo && item.tone && <span className="brand-badge" data-tone={item.tone}><span className="brand-logo" style={{ width: item.logoWidth, height: item.logoHeight }}><img className="brand-logo-dark" src={item.logo} alt="" width={item.logoWidth} height={item.logoHeight} loading="lazy" />{item.lightLogo ? <img className="brand-logo-light" src={item.lightLogo} alt="" width={item.logoWidth} height={item.logoHeight} loading="lazy" /> : null}</span></span>}</div></div></article>)}</div></section>
   <section className="profile-section certifications" aria-labelledby="certifications-title"><h2 id="certifications-title">Certifications</h2><div className="timeline-list">{certifications.map(item => <article className="timeline-row certification-row" key={`${item.period}-${item.role}`}><p className="period">{item.period}</p><p>{item.role}</p></article>)}</div></section>
   <StackSection />
-  </div></main><ScrollFade /></div>; }
+  </div></main></div>; }

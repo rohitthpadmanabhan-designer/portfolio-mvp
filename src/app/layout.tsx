@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Dock } from "@/components/dock";
 import { BackNavigationProvider } from "@/components/back-navigation";
+import { ScrollFade } from "@/components/scroll-fade";
 import { ThemeProvider } from "@/components/theme-toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <BackNavigationProvider>
               {children}
             </BackNavigationProvider>
+            <ScrollFade />
             <Dock />
           </ThemeProvider>
         </TooltipProvider>

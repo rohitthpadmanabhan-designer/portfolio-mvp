@@ -33,6 +33,11 @@ Read `README.md`, `docs/design-system.md`, and `docs/roadmap.md` before making s
 - Use exact committed Figma assets from `public/assets` rather than approximating brand marks or icons.
 - Download and commit any newly referenced Figma assets because temporary export URLs expire.
 
+## Shared chrome
+
+- Keep `ScrollFade` in `src/app/layout.tsx` next to the dock. Do not remove it, restyle it per page, or re-add it on individual routes.
+- Long pages (About, Thoughts, case studies) must keep the mid-scroll dock overlay from `.scroll-fade` in `portfolio-pages.css`. It stays hidden at the top and bottom of the page.
+
 ## Quality
 
 - Maintain semantic HTML and accessible names for icon-only controls.

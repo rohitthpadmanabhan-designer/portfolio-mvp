@@ -132,7 +132,7 @@ function ThoughtsView() {
         </Prose>
         <dl className={styles.facts}>
           <div><dt>Company</dt><dd>Rocketlane</dd></div>
-          <div><dt>Project</dt><dd>Design assignment</dd></div>
+          <div><dt>Project</dt><dd>Design contract</dd></div>
           <div><dt>Scope</dt><dd>Product thinking, agentic UX, interaction design, visual design, and prototyping</dd></div>
           <div><dt>Output</dt><dd>Interactive prototype and walkthrough</dd></div>
         </dl>
