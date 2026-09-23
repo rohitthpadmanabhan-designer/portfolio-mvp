@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { CaseStudyApproach } from "@/components/case-study-approach"
-import { ClosingStatement } from "@/components/closing-statement"
 import { SiteHeader } from "@/components/site-header"
 import styles from "./aus.module.css"
 
@@ -59,8 +58,9 @@ function Gallery({
 export function AusCaseStudy() {
   return (
     <div className="app-shell">
-      <article className={`content-rail writing-article ${styles.page}`}>
+      <article className={`content-rail ${styles.page}`}>
           <SiteHeader variant="page" follow={false} />
+          <div className={`writing-article ${styles.content}`}>
           <div className={styles.head}>
             <span className={styles.nda}>
               <img src={`${ASSET_ROOT}/forbid-fill.svg`} alt="" width={16} height={16} />
@@ -247,7 +247,10 @@ export function AusCaseStudy() {
                 </div>
               </section>
             </div>
-            <ClosingStatement />
+            <p className={styles.thanks}>
+              <strong>Thank you</strong> for taking the time to review my work.
+            </p>
+          </div>
           </div>
       </article>
     </div>

@@ -187,6 +187,16 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 :root[data-theme='light'] .wordmark { filter: invert(1); }
 :root[data-theme='light'] .social-links a,
 :root[data-theme='light'] .theme-toggle { color: #5c5c5c; }
+:root[data-theme='light'] .social-links a:hover,
+:root[data-theme='light'] .social-links a:focus-visible { color: var(--text); }
+:root[data-theme='light'] .social-links a[data-network='linkedin']:hover,
+:root[data-theme='light'] .social-links a[data-network='linkedin']:focus-visible { color: #0a66c2; }
+:root[data-theme='light'] .social-links a[data-network='instagram']:hover,
+:root[data-theme='light'] .social-links a[data-network='instagram']:focus-visible { color: #e4405f; }
+:root[data-theme='light'] .social-links a[data-network='x']:hover,
+:root[data-theme='light'] .social-links a[data-network='x']:focus-visible { color: var(--text); }
+:root[data-theme='light'] .theme-toggle:hover,
+:root[data-theme='light'] .theme-toggle:focus-visible { color: #4f6ef7; }
 :root[data-theme='light'] .bio { color: #8a8a8a; }
 :root[data-theme='light'] .client-logo-dark { display: none; }
 :root[data-theme='light'] .client-logo-light { display: block !important; }
