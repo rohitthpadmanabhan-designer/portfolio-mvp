@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SuggestionForm } from "@/components/suggestion-form";
 import { ReadingFolder } from "@/components/reading-folder";
 import { ThoughtFolderCard } from "@/components/thought-folder-card";
 import { WritingFolder } from "@/components/writing-folder";
 import { Button } from "@/components/ui/button";
+import { readings, writings } from "@/data/thoughts";
 
 export const metadata: Metadata = { title: "Thoughts", description: "Writing, reading, and ideas Rohitth is currently exploring." };
-const writings = [
-  { title: "Coding feels different now", meta: "Sep 21 2026" },
-  { title: "PMs using context machines", meta: "Sep 10 2026" },
-  { title: "Lost Focus", meta: "July 25 2026" },
-];
-const reading = [{ title: "The Art of War", meta: "40% Complete" }, { title: "The Book of clarity - Paras Chopra", meta: "Complete", complete: true }];
 
 export default function ThoughtsPage() {
   return (
@@ -21,8 +17,12 @@ export default function ThoughtsPage() {
         <SiteHeader variant="page" title="Thoughts" follow={false} />
         <div className="thought-content">
           <section className="thought-folders" aria-label="Thought collections">
-            <ThoughtFolderCard label="Writing"><WritingFolder /></ThoughtFolderCard>
-            <ThoughtFolderCard label="Reading"><ReadingFolder /></ThoughtFolderCard>
+            <Link className="thought-folder-link" href="/thoughts/writing">
+              <ThoughtFolderCard label="Writing"><WritingFolder /></ThoughtFolderCard>
+            </Link>
+            <Link className="thought-folder-link" href="/thoughts/reading">
+              <ThoughtFolderCard label="Reading"><ReadingFolder /></ThoughtFolderCard>
+            </Link>
           </section>
           <section className="thought-list" aria-labelledby="recent-writings">
             <h2 id="recent-writings">Recent Writings</h2>
@@ -30,7 +30,7 @@ export default function ThoughtsPage() {
               {writings.map((item) => (
                 <article className="thought-row thought-row-writing" key={item.title}>
                   <h3>
-                    <Button variant="link" className="h-auto min-w-0 p-0">
+                    <Button variant="link" nativeButton={false} className="h-auto min-w-0 p-0" render={<Link href="/thoughts/writing" />}>
                       {item.title}
                     </Button>
                   </h3>
@@ -42,9 +42,9 @@ export default function ThoughtsPage() {
           <section className="thought-list" aria-labelledby="recent-reading">
             <h2 id="recent-reading">Recent Reading</h2>
             <div className="thought-rows">
-              {reading.map((item) => (
+              {readings.map((item) => (
                 <article className="thought-row" key={item.title}>
-                  <h3>{item.title}</h3>
+                  <h3><Link href="/thoughts/reading">{item.title}</Link></h3>
                   <p className={item.complete ? "complete" : ""}>{item.meta}</p>
                 </article>
               ))}
