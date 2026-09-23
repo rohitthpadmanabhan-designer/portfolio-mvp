@@ -9,12 +9,14 @@ export function WorkCard({
   image,
   imageAlt,
   href,
+  external = false,
 }: {
   title: string;
   description: string;
   image: string;
   imageAlt: string;
   href: string;
+  external?: boolean;
 }) {
   const reduce = useReducedMotion();
 
@@ -22,6 +24,7 @@ export function WorkCard({
     <motion.a
       className="work-card"
       href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       whileHover={reduce ? undefined : { y: -2, scale: 1.015 }}
       whileTap={reduce ? undefined : { y: 0, scale: 0.99 }}
       whileFocus={reduce ? undefined : { y: -2, scale: 1.015 }}

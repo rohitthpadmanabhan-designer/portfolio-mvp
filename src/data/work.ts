@@ -5,7 +5,7 @@ export const featuredProjects = [
     description: "Upfront AUS is Prudent AI's pre underwriting platform for Non QM lenders.",
     image: "/assets/work/aus-cover.png",
     imageAlt: "Prudent AI underwriting dashboard on a desktop scene",
-    href: "#aus",
+    href: "/work/aus",
   },
   {
     slug: "governance-agent",

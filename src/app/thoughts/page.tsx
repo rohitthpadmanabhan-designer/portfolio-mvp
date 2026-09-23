@@ -4,9 +4,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SuggestionForm } from "@/components/suggestion-form";
 import { ReadingFolder } from "@/components/reading-folder";
 import { ThoughtFolderCard } from "@/components/thought-folder-card";
+import { ThoughtWritingLink } from "@/components/thought-writing-link";
 import { WritingFolder } from "@/components/writing-folder";
-import { Button } from "@/components/ui/button";
-import { readings, writings } from "@/data/thoughts";
+import { ClosingStatement } from "@/components/closing-statement";
+import { readings, writingHref, writings } from "@/data/thoughts";
 
 export const metadata: Metadata = { title: "Thoughts", description: "Writing, reading, and ideas Rohitth is currently exploring." };
 
@@ -30,9 +31,7 @@ export default function ThoughtsPage() {
               {writings.map((item) => (
                 <article className="thought-row thought-row-writing" key={item.title}>
                   <h3>
-                    <Button variant="link" nativeButton={false} className="h-auto min-w-0 p-0" render={<Link href="/thoughts/writing" />}>
-                      {item.title}
-                    </Button>
+                    <ThoughtWritingLink title={item.title} href={writingHref(item)} />
                   </h3>
                   <p>{item.meta}</p>
                 </article>
@@ -54,7 +53,7 @@ export default function ThoughtsPage() {
             <h2 id="suggestion-title">Want to write something specific or suggest me a read?</h2>
             <SuggestionForm />
           </section>
-          <p className="closing-statement">Understand deeply. <strong>Design</strong> only what matters.</p>
+          <ClosingStatement />
         </div>
       </main>
     </div>

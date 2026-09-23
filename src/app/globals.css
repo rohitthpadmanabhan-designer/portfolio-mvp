@@ -6,7 +6,7 @@
 @import "./tokens/shadcn-preset.css";
 @import "./portfolio-base.css";
 @import "./tokens/project-theme.css";
-@import "./portfolio-pages.css";
+@import "./portfolio-pages.css"; /* page layouts and responsive shells */
 
 /* Preset `.dark` class plus this product's `data-theme` attribute. */
 @custom-variant dark (

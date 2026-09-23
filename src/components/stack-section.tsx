@@ -4,6 +4,7 @@ import {
   AccordionContent,
   AccordionItem,
 } from "@/components/ui/accordion";
+import { ClosingStatement } from "@/components/closing-statement";
 import { stackGroups, type StackGroup } from "@/data/about";
 
 const [visibleGroup, ...hiddenGroups] = stackGroups;
@@ -54,9 +55,7 @@ export function StackSection() {
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-      <p className="principle">
-        Understand deeply. <strong>Design</strong> only what matters.
-      </p>
+      <ClosingStatement className="principle" />
     </section>
   );
 }

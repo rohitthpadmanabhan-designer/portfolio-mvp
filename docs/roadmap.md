@@ -24,5 +24,5 @@ The repository now uses Next.js App Router. Home, Work, About, and Thoughts are 
 - Home, Work, About, and Thoughts dock items navigate; Experiments, Gallery, and Listening are placeholders.
 - Theme preference is persisted locally.
 - Thoughts suggestion submission is a front-end prototype and has no backend persistence.
-- Work cards still use hash destinations.
-- Portfolio content is currently static and can later move to a CMS or local content layer.
+- Work cards still use hash destinations for unfinished studies.
+- Work index is CMS-backed. Daily publishing is `/admin` (login → collections → editor → publish). `src/data/work.ts` is the fallback until Sanity env vars are set.

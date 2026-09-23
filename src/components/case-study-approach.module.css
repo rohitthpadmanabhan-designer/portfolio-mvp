@@ -1,0 +1,82 @@
+.links {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.trigger {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.icon img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-ease-standard),
+    transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.brand {
+  opacity: 0;
+}
+
+.trigger:hover .icon,
+.trigger:focus-visible .icon {
+  transform: scale(1.12);
+}
+
+.trigger:hover .muted,
+.trigger:focus-visible .muted {
+  opacity: 0;
+}
+
+.trigger:hover .brand,
+.trigger:focus-visible .brand {
+  opacity: 1;
+}
+
+.trigger:active .icon {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .icon img {
+    transition: none;
+  }
+
+  .trigger:hover .icon,
+  .trigger:focus-visible .icon,
+  .trigger:active .icon {
+    transform: none;
+  }
+}

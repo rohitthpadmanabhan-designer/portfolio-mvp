@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
         hostname: "rocketlane-governance-case-study.vercel.app",
         pathname: "/figma/case-study/**",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+      },
     ],
   },
   async rewrites() {

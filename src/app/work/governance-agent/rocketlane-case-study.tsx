@@ -5,21 +5,14 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { useState, type ReactNode } from "react";
 import { SocialLinks } from "@/components/social-links";
-import { ThemeToggle, usePortfolioTheme } from "@/components/theme-toggle";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { CaseStudyApproach } from "@/components/case-study-approach";
 import { motionSpring } from "@/lib/motion";
 import styles from "./case-study.module.css";
 
 const ASSET_ROOT = "/assets/work/rocketlane";
 const PROTOTYPE_URL = "https://rocketlane-governance-agent-agentic.vercel.app/";
 const FIGMA_URL = "https://www.figma.com/design/FzA7cOTGo8ho1lLdglqbr4/Rocketlane---Agentic-UX?m=auto";
-
-const summaryDestinations = [
-  { name: "ChatGPT", icon: "avatar-logo", url: "https://chatgpt.com/?q=" },
-  { name: "Claude", icon: "avatar-symbol-1", url: "https://claude.ai/new?q=" },
-  { name: "Grok", icon: "avatar-symbol-2", url: "https://grok.com/?q=" },
-  { name: "Perplexity", icon: "avatar-turquoise", url: "https://www.perplexity.ai/search?q=" },
-] as const;
 
 function caseStudyPrompt() {
   return `Please review this Rocketlane Project Governance Agent case study:\n${window.location.href}\n\nSummarize how the designer approached the assignment from thinking to execution. Focus on the problem framing, agent behaviour, cascading-conflict flow, design decisions, prototype build, and final outcome. Give me a concise overview of the designer’s process and approach.`;
@@ -53,8 +46,6 @@ function ViewSwitcher({ view, onChange }: { view: "thoughts" | "outcome"; onChan
 }
 
 function TitleBlock() {
-  const { theme } = usePortfolioTheme();
-
   return (
     <div className={styles.titleBlock}>
       <h1>Rocketlane - Project Governing Agent (Agentic UX)</h1>
@@ -62,24 +53,7 @@ function TitleBlock() {
         <p className={styles.readTime}>3 mins Read</p>
         <div className={styles.summaryRow}>
           <p>Understand my approach with</p>
-          <div className={styles.summaryLinks}>
-            {summaryDestinations.map(({ name, icon, url }) => (
-              <Tooltip key={name}>
-                <TooltipTrigger
-                  aria-label={`Understand this case study with ${name}`}
-                  className={styles.summaryTrigger}
-                  onClick={() => {
-                    window.open(`${url}${encodeURIComponent(caseStudyPrompt())}`, "_blank", "noopener,noreferrer");
-                  }}
-                >
-                  <span className={styles.summaryIcon}>
-                    <Image src={`${ASSET_ROOT}/${icon}${theme === "dark" ? "-dark" : ""}.png`} alt="" width={16} height={16} />
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent>{name}</TooltipContent>
-              </Tooltip>
-            ))}
-          </div>
+          <CaseStudyApproach prompt={caseStudyPrompt} />
         </div>
       </div>
     </div>

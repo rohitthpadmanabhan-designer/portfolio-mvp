@@ -11,7 +11,19 @@ function AvailabilityStatus() {
 
 function HeaderControl({ variant }: { variant: HeaderVariant }) {
   if (variant === "home") return <AvailabilityStatus />;
-  if (variant === "page") return <a className="follow-link" href="https://x.com/RohitthUX" target="_blank" rel="noreferrer">Follow me on <img src="/assets/x-fill.svg" alt="X" width="20" height="20" /></a>;
+  if (variant === "page") {
+    return (
+      <a className="follow-link" href="https://x.com/RohitthUX" target="_blank" rel="noreferrer" aria-label="Follow me on X">
+        Follow me on{" "}
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M13.878 3.90625H15.9455L11.4286 9.06875L16.7424 16.0938H12.5818L9.323 11.8331L5.59427 16.0938H3.52552L8.35678 10.5719L3.25927 3.90625H7.52553L10.4711 7.80062L13.878 3.90625ZM13.1524 14.8563H14.298L6.90302 5.07875H5.67365L13.1524 14.8563Z"
+            fill="currentColor"
+          />
+        </svg>
+      </a>
+    );
+  }
   return null;
 }
 

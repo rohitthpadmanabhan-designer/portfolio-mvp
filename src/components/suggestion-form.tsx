@@ -21,23 +21,15 @@ export function SuggestionForm() {
         <FieldLabel htmlFor="thought-suggestion">
           {submitted ? "Thank you — noted." : "Type Anything"}
         </FieldLabel>
-        <div className="flex items-center gap-2">
-          <Input
-            id="thought-suggestion"
-            value={suggestion}
-            onChange={(event) => setSuggestion(event.target.value)}
-            placeholder="Start typing..."
-            autoComplete="off"
-            enterKeyHint="send"
-            className="border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
-          />
-          <img
-            src="/assets/thoughts/pencil-fill.svg"
-            alt=""
-            width={20}
-            height={20}
-          />
-        </div>
+        <Input
+          id="thought-suggestion"
+          value={suggestion}
+          onChange={(event) => setSuggestion(event.target.value)}
+          placeholder="Start typing..."
+          autoComplete="off"
+          enterKeyHint="send"
+          className="h-auto rounded-none border-none bg-transparent p-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+        />
       </Field>
       <button type="submit" className="sr-only">
         Submit

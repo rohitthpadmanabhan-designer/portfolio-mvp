@@ -23,6 +23,10 @@ Open `http://localhost:5173` (also `http://127.0.0.1:5173`).
 
 This is a Next.js application with Home, Work, About, and Thoughts routes. The component catalog is `http://localhost:5173/design-system`.
 
+Publish work from `http://localhost:5173/admin`: sign in, open a collection, write a case study, mark it Featured if it should sit in the cover row, then Publish. That is the daily tool. `/studio` is optional and not required.
+
+One-time setup in `.env.local`: `ADMIN_PASSWORD`, `NEXT_PUBLIC_SANITY_PROJECT_ID`, and a Sanity write token (`SANITY_API_TOKEN`). Create the project at [sanity.io/manage](https://www.sanity.io/manage). Until those are set, `/work` keeps using `src/data/work.ts`. Governance Agent stays a custom page.
+
 ## Commands
 
 ```bash
