@@ -56,7 +56,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--page); scroll-behavior: smooth; scroll-padding-bottom: 120px; }
+html { background: var(--page); scroll-behavior: smooth; scroll-padding-bottom: 120px; scrollbar-gutter: stable; }
 body { position: relative; margin: 0; min-width: 320px; background: var(--page); color: var(--text); }
 button, a { font: inherit; }
 button { color: inherit; }
@@ -65,6 +65,7 @@ button { color: inherit; }
 .app-shell { min-height: 100svh; padding: 36px 24px 132px; position: relative; }
 .content-rail { width: min(648px, 100%); margin: 0 auto; }
 .site-header { display: grid; gap: 36px; }
+.page-intro { display: grid; gap: 32px; }
 .identity-row, .intro-row { display: flex; align-items: center; justify-content: space-between; }
 .back-swipe-frame { min-height: 100svh; }
 .header-tools { display: flex; align-items: center; gap: 16px; }
@@ -227,6 +228,6 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 }
 
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

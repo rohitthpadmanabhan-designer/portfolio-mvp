@@ -30,6 +30,47 @@ export const motionSpring = {
     stiffness: 100,
     damping: 18,
   },
+  folderPageLeft: {
+    type: 'spring',
+    duration: 0.6,
+    bounce: 0.15,
+    stiffness: 160,
+    damping: 22,
+  },
+  folderPageCenter: {
+    type: 'spring',
+    duration: 0.55,
+    bounce: 0.12,
+    stiffness: 190,
+    damping: 24,
+  },
+  folderPageRight: {
+    type: 'spring',
+    duration: 0.58,
+    bounce: 0.17,
+    stiffness: 170,
+    damping: 21,
+  },
+  folderFlap: {
+    type: 'spring',
+    duration: 0.5,
+    bounce: 0.2,
+  },
+  folderPageClose: {
+    type: 'spring',
+    stiffness: 260,
+    damping: 34,
+    mass: 0.85,
+    bounce: 0,
+  },
+  folderFlapClose: {
+    type: 'spring',
+    stiffness: 240,
+    damping: 32,
+    mass: 0.9,
+    bounce: 0,
+    delay: 0.05,
+  },
 } as const
 
 export const motionTransition = {
