@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { useState, type ReactNode } from "react";
-import { SocialLinks } from "@/components/social-links";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { CaseStudyApproach } from "@/components/case-study-approach";
+import { SiteHeader } from "@/components/site-header";
 import { motionSpring } from "@/lib/motion";
 import styles from "./case-study.module.css";
 
@@ -16,20 +14,6 @@ const FIGMA_URL = "https://www.figma.com/design/FzA7cOTGo8ho1lLdglqbr4/Rocketlan
 
 function caseStudyPrompt() {
   return `Please review this Rocketlane Project Governance Agent case study:\n${window.location.href}\n\nSummarize how the designer approached the assignment from thinking to execution. Focus on the problem framing, agent behaviour, cascading-conflict flow, design decisions, prototype build, and final outcome. Give me a concise overview of the designer’s process and approach.`;
-}
-
-function CaseStudyHeader() {
-  return (
-    <header className={`identity-row ${styles.identity}`}>
-      <Link className="wordmark-link" href="/" aria-label="RohitthUX home">
-        <img className="wordmark" src="/assets/wordmark.png" alt="RohitthUX" width={116} height={20} />
-      </Link>
-      <div className="header-tools">
-        <SocialLinks />
-        <ThemeToggle />
-      </div>
-    </header>
-  );
 }
 
 function ViewSwitcher({ view, onChange }: { view: "thoughts" | "outcome"; onChange: (view: "thoughts" | "outcome") => void }) {
@@ -311,7 +295,7 @@ export function RocketlaneCaseStudy() {
     <div className={`app-shell ${styles.shell}`}>
       <article className={`content-rail ${styles.page}`}>
         <div className={styles.top}>
-          <CaseStudyHeader />
+          <SiteHeader variant="page" follow={false} />
           <div className={styles.chrome}>
             <div className={styles.chromeRow}>
               <ViewSwitcher view={view} onChange={setView} />

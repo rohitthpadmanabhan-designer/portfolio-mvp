@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 
 export function ProjectRow({
@@ -17,13 +18,20 @@ export function ProjectRow({
     <li className="project-row">
       <img src={icon} alt="" width="20" height="20" />
       <p>
-        <a
-          className={buttonVariants({ variant: "link", className: "h-auto px-0" })}
-          href={href}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          {name}
-        </a>{" "}
+        {external ? (
+          <a
+            className={buttonVariants({ variant: "link", className: "h-auto px-0" })}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {name}
+          </a>
+        ) : (
+          <Link className={buttonVariants({ variant: "link", className: "h-auto px-0" })} href={href}>
+            {name}
+          </Link>
+        )}{" "}
         {description}
       </p>
     </li>

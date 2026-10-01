@@ -1,7 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { motionSpring } from "@/lib/motion";
+
+const MotionLink = motion.create(Link);
+const MotionAnchor = motion.a;
 
 export function WorkCard({
   title,
@@ -19,15 +23,18 @@ export function WorkCard({
   external?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const hover = reduce ? undefined : { y: -2, scale: 1.015 };
+  const tap = reduce ? undefined : { y: 0, scale: 0.99 };
+  const Card = external ? MotionAnchor : MotionLink;
 
   return (
-    <motion.a
+    <Card
       className="work-card"
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      whileHover={reduce ? undefined : { y: -2, scale: 1.015 }}
-      whileTap={reduce ? undefined : { y: 0, scale: 0.99 }}
-      whileFocus={reduce ? undefined : { y: -2, scale: 1.015 }}
+      whileHover={hover}
+      whileTap={tap}
+      whileFocus={hover}
       transition={motionSpring.press}
     >
       <div className="work-card-media">
@@ -37,6 +44,6 @@ export function WorkCard({
         <h3>{title}</h3>
         <p>{description}</p>
       </div>
-    </motion.a>
+    </Card>
   );
 }

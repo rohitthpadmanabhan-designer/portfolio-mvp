@@ -16,11 +16,8 @@ export const metadata: Metadata = {
   title: { default: siteTitle, template: "%s — rohitth.space" },
   description: "Rohitth — Product Designer and Founder",
   icons: {
-    icon: [
-      { url: "/assets/favicon.svg", type: "image/svg+xml" },
-      { url: "/icon.png", type: "image/png", sizes: "400x400" },
-    ],
-    apple: [{ url: "/apple-icon.png", sizes: "400x400", type: "image/png" }],
+    icon: [{ url: "/assets/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon" }],
   },
   openGraph: {
     title: siteTitle,
@@ -47,7 +44,7 @@ const themeScript = `try{const t=localStorage.getItem('portfolio-theme');if(t===
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head><meta name="theme-color" content="#171717" /><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <TooltipProvider delay={250} timeout={100}>
