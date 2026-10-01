@@ -70,11 +70,11 @@ button { color: inherit; }
 .identity-row { align-self: stretch; min-height: 26px; }
 .back-swipe-frame { min-height: 100svh; }
 .header-tools { display: flex; align-items: center; gap: 16px; }
-.wordmark-link { display: flex; align-items: center; width: 114px; height: 26px; color: inherit; text-decoration: none; transition: opacity var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard); }
+.wordmark-link { display: grid; place-items: center; width: 114px; height: 26px; color: inherit; text-decoration: none; transition: opacity var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard); }
 .wordmark-link:hover { opacity: .72; }
 .wordmark-link:active { transform: scale(.96); }
-.wordmark { display: block; width: 114px; height: 26px; }
-.wordmark-light { display: none; }
+.wordmark { grid-area: 1 / 1; display: block; width: 114px; height: 26px; }
+img.wordmark.wordmark-light { display: none; }
 .follow-link { height: 36px; display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -.006em; text-decoration: none; transition: color var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard); }
 .follow-link svg { display: block; width: 20px; height: 20px; flex-shrink: 0; }
 .follow-link:hover,
@@ -191,8 +191,8 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
 .icon-button img { display: block; width: 20px; height: 20px; filter: invert(1); opacity: 1; }
 .icon-button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-:root[data-theme='light'] .wordmark-dark { display: none; }
-:root[data-theme='light'] .wordmark-light { display: block; }
+:root[data-theme='light'] img.wordmark.wordmark-dark { display: none; }
+:root[data-theme='light'] img.wordmark.wordmark-light { display: block; }
 :root[data-theme='light'] .social-links a,
 :root[data-theme='light'] .listening-control,
 :root[data-theme='light'] .theme-toggle { color: #5c5c5c; }
