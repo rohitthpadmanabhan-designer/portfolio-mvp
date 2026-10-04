@@ -6,7 +6,9 @@
     "dev": "next dev --port 5173",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint src",
+    "optimize:media": "node scripts/optimize-media.mjs",
+    "verify": "pnpm lint && pnpm build"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
