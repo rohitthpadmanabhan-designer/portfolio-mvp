@@ -1,23 +1,40 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { motionSpring } from "@/lib/motion"
 import {
   type MotionValue,
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react"
 import Link from "next/link"
-import { useRef, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
-const MAGNIFY_SPRING = { mass: 0.1, stiffness: 150, damping: 12 }
+const MAGNIFY = 2
 
 export type FloatingDockItem = {
   title: string
   icon: ReactNode
   href?: string
   active?: boolean
+}
+
+function useDockMagnify() {
+  const reduce = useReducedMotion()
+  const [finePointer, setFinePointer] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)")
+    const update = () => setFinePointer(media.matches)
+    update()
+    media.addEventListener("change", update)
+    return () => media.removeEventListener("change", update)
+  }, [])
+
+  return Boolean(finePointer && !reduce)
 }
 
 export function FloatingDock({
@@ -29,22 +46,38 @@ export function FloatingDock({
   mobileClassName?: string
 }) {
   const mouseX = useMotionValue(Number.POSITIVE_INFINITY)
+  const magnify = useDockMagnify()
 
   return (
     <motion.nav
       aria-label="Primary navigation"
-      onMouseMove={(event) => mouseX.set(event.clientX)}
-      onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
+      onMouseMove={magnify ? (event) => mouseX.set(event.clientX) : undefined}
+      onMouseLeave={magnify ? () => mouseX.set(Number.POSITIVE_INFINITY) : undefined}
       className={cn("dock", desktopClassName)}
     >
-      {items.map((item) => (
-        <IconContainer mouseX={mouseX} key={item.title} {...item} />
-      ))}
+      {items.map((item) =>
+        magnify ? (
+          <MagnifyIcon mouseX={mouseX} key={item.title} {...item} />
+        ) : (
+          <StaticIcon key={item.title} {...item} />
+        ),
+      )}
     </motion.nav>
   )
 }
 
-function IconContainer({
+function StaticIcon({ title, icon, href, active }: FloatingDockItem) {
+  return (
+    <DockLink title={title} href={href} active={active}>
+      <div data-active={active || undefined} className="dock-tile">
+        <div className="dock-tile-icon">{icon}</div>
+        <span className="dock-tooltip">{title}</span>
+      </div>
+    </DockLink>
+  )
+}
+
+function MagnifyIcon({
   mouseX,
   title,
   icon,
@@ -52,38 +85,51 @@ function IconContainer({
   active,
 }: FloatingDockItem & { mouseX: MotionValue<number> }) {
   const ref = useRef<HTMLDivElement>(null)
-  const distance = useTransform(mouseX, (val) => {
+  const spring = {
+    mass: motionSpring.dockMagnify.mass,
+    stiffness: motionSpring.dockMagnify.stiffness,
+    damping: motionSpring.dockMagnify.damping,
+  }
+
+  const distance = useTransform(mouseX, (value) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 }
-    return val - bounds.x - bounds.width / 2
+    return value - bounds.x - bounds.width / 2
   })
+  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 40 * MAGNIFY, 40])
+  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 40 * MAGNIFY, 40])
+  const iconTransform = useTransform(distance, [-150, 0, 150], [20, 20 * MAGNIFY, 20])
+  const width = useSpring(widthTransform, spring)
+  const height = useSpring(heightTransform, spring)
+  const iconSize = useSpring(iconTransform, spring)
 
-  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40])
-  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40])
-  const widthTransformIcon = useTransform(distance, [-150, 0, 150], [20, 40, 20])
-  const heightTransformIcon = useTransform(distance, [-150, 0, 150], [20, 40, 20])
-
-  const width = useSpring(widthTransform, MAGNIFY_SPRING)
-  const height = useSpring(heightTransform, MAGNIFY_SPRING)
-  const widthIcon = useSpring(widthTransformIcon, MAGNIFY_SPRING)
-  const heightIcon = useSpring(heightTransformIcon, MAGNIFY_SPRING)
-
-  const tile = (
-    <motion.div
-      ref={ref}
-      style={{ width, height }}
-      data-active={active || undefined}
-      className="dock-tile"
-    >
+  return (
+    <DockLink title={title} href={href} active={active}>
       <motion.div
-        style={{ width: widthIcon, height: heightIcon }}
-        className="dock-tile-icon"
+        ref={ref}
+        style={{ width, height }}
+        data-active={active || undefined}
+        className="dock-tile"
       >
-        {icon}
+        <motion.div style={{ width: iconSize, height: iconSize }} className="dock-tile-icon">
+          {icon}
+        </motion.div>
+        <span className="dock-tooltip">{title}</span>
       </motion.div>
-      <span className="dock-tooltip">{title}</span>
-    </motion.div>
+    </DockLink>
   )
+}
 
+function DockLink({
+  title,
+  href,
+  active,
+  children,
+}: {
+  title: string
+  href?: string
+  active?: boolean
+  children: ReactNode
+}) {
   if (href) {
     return (
       <Link
@@ -92,7 +138,7 @@ function IconContainer({
         aria-current={active ? "page" : undefined}
         className="dock-item"
       >
-        {tile}
+        {children}
       </Link>
     )
   }
@@ -105,7 +151,7 @@ function IconContainer({
       className="dock-item"
       onClick={(event) => event.preventDefault()}
     >
-      {tile}
+      {children}
     </button>
   )
 }

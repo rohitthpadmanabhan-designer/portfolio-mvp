@@ -1,12 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 import { useState, type ReactNode } from "react";
 import { CaseStudyApproach } from "@/components/case-study-approach";
+import { CaseStudyScrubber } from "@/components/case-study-scrubber";
+import type { Chapter } from "@/components/ui/chapter-scrubber";
 import { SiteHeader } from "@/components/site-header";
-import { motionSpring } from "@/lib/motion";
 import styles from "./case-study.module.css";
+
+const ROCKETLANE_THOUGHTS_CHAPTERS: Chapter[] = [
+  { id: "intro", title: "Introduction", meta: "01", description: "AI agent behavior during cascading governance conflicts." },
+  { id: "challenge", title: "The challenge", meta: "02", description: "Hierarchical blockers without manual inspection." },
+  { id: "product-structure", title: "Product structure", meta: "03", description: "Execution loop between Agent and Canvas truth." },
+  { id: "first-conflict", title: "The first conflict", meta: "04", description: "Missing time entries and durable waiting states." },
+  { id: "second-conflict", title: "The second conflict", meta: "05", description: "Navigating readiness versus formal sign-off authority." },
+  { id: "designing-experience", title: "Designing the UX", meta: "06", description: "Surfacing only the decision that matters now." },
+  { id: "outcome", title: "The outcome", meta: "07", description: "Human authority explicit, resolved work compressed." },
+  { id: "learnings", title: "What I learned", meta: "08", description: "Holding complexity while keeping human responsibility clear." },
+];
+
+const ROCKETLANE_OUTCOME_CHAPTERS: Chapter[] = [
+  { id: "story-arc", title: "The Story Arc", meta: "01", description: "Full walkthrough video and narrative progression." },
+  { id: "figma-embed", title: "Figma embed", meta: "02", description: "Design frames and complete UI states." },
+  { id: "how-to-use", title: "How to use", meta: "03", description: "Interactive prototype walkthrough steps." },
+  { id: "field-notes", title: "Field Notes", meta: "04", description: "Technical implementation with Next.js & Motion." },
+];
+
 
 const ASSET_ROOT = "/assets/work/rocketlane";
 const PROTOTYPE_URL = "https://rocketlane-governance-agent-agentic.vercel.app/";
@@ -78,7 +97,7 @@ function CaseStudyMedia({
 function ThoughtsView() {
   return (
     <div className={styles.contentStack}>
-      <div className={styles.introBlock}>
+      <div id="intro" className={styles.introBlock}>
         <Prose>
           <p>
             I explored how an <strong>AI agent</strong> should behave when a simple project instruction triggers a cascading chain of governance conflicts.
@@ -96,7 +115,7 @@ function ThoughtsView() {
         </dl>
       </div>
 
-      <section className={styles.section}>
+      <section id="challenge" className={styles.section}>
         <h2>The challenge</h2>
         <Prose>
           <p>A milestone may have an incomplete task. That task may depend on another task. Resolving one conflict can immediately reveal the next.</p>
@@ -112,9 +131,9 @@ function ThoughtsView() {
         </Prose>
       </section>
 
-      <CaseStudyMedia background="section-image-1-bg.png" foreground="section-image-1-fg.png" overlay="light" foregroundClass={styles.mediaWide} />
+      <CaseStudyMedia background="section-image-1-bg.webp" foreground="section-image-1-fg.webp" overlay="light" foregroundClass={styles.mediaWide} />
 
-      <section className={styles.section}>
+      <section id="product-structure" className={styles.section}>
         <h2>Creating the product structure</h2>
         <Prose>
           <p>I organised the experience around one continuous execution loop:</p>
@@ -123,22 +142,24 @@ function ThoughtsView() {
           <p>The Canvas shows the underlying project truth: tasks, owners, time entries, dependencies, evidence, and status changes.</p>
           <p>Every meaningful <strong>Agent action</strong> produces a corresponding change in the Canvas, without both surfaces repeating the same information.</p>
         </Prose>
-        <h2>The first conflict</h2>
-        <Prose>
-          <p>Nitro begins with the instruction:</p>
-          <p><strong>“Complete CLM implementation.”</strong></p>
-          <p>While traversing Business Go Live and Customer UAT, it reaches UAT Validation and finds that Sarah Mitchell has logged 0h.</p>
-          <p>The task cannot be completed without an actual time entry. Nitro understands what is missing, but it cannot invent a value owned by Sarah.</p>
-          <p>Instead, it explains the blocker and offers the smallest necessary intervention: request the missing time.</p>
-          <p>Once the request is sent, the task moves into a durable waiting state. The goal remains active, the current owner is visible, and the request can be traced or resent.</p>
-          <p>When Sarah later logs 6.5h in the project, Nitro observes the change, verifies the task, and resumes automatically.</p>
-          <p>The project manager does not need to say <strong>“continue.”</strong></p>
-        </Prose>
+        <div id="first-conflict" className="pt-2">
+          <h2>The first conflict</h2>
+          <Prose>
+            <p>Nitro begins with the instruction:</p>
+            <p><strong>“Complete CLM implementation.”</strong></p>
+            <p>While traversing Business Go Live and Customer UAT, it reaches UAT Validation and finds that Sarah Mitchell has logged 0h.</p>
+            <p>The task cannot be completed without an actual time entry. Nitro understands what is missing, but it cannot invent a value owned by Sarah.</p>
+            <p>Instead, it explains the blocker and offers the smallest necessary intervention: request the missing time.</p>
+            <p>Once the request is sent, the task moves into a durable waiting state. The goal remains active, the current owner is visible, and the request can be traced or resent.</p>
+            <p>When Sarah later logs 6.5h in the project, Nitro observes the change, verifies the task, and resumes automatically.</p>
+            <p>The project manager does not need to say <strong>“continue.”</strong></p>
+          </Prose>
+        </div>
       </section>
 
-      <CaseStudyMedia background="section-image-2-bg.png" foreground="section-image-2-fg.png" overlay="gray" foregroundClass={styles.mediaNarrow} />
+      <CaseStudyMedia background="section-image-2-bg.webp" foreground="section-image-2-fg.webp" overlay="gray" foregroundClass={styles.mediaNarrow} />
 
-      <section className={styles.section}>
+      <section id="second-conflict" className={styles.section}>
         <h2>The second conflict</h2>
         <Prose>
           <p>Resolving UAT Validation reveals another governance boundary.</p>
@@ -149,33 +170,37 @@ function ThoughtsView() {
           <p>Once sign-off arrives, Nitro verifies the decision and resolves the remaining chain:</p>
           <p><strong>UAT Sign-off → Go-Live GO/No GO review → Business Go Live → CLM Implementation</strong></p>
         </Prose>
-        <h2>Designing the experience</h2>
-        <Prose>
-          <p>The product contains several levels of project information, but the user should only need to answer one question at any moment:</p>
-          <p><strong>What decision does Nitro need from me now?</strong></p>
-          <p>To support this, resolved work becomes quieter while the active conflict expands.</p>
-          <p>The original goal remains visible throughout the run. Waiting is treated as a valid execution state rather than a failure or indefinite thinking state.</p>
-          <p>Motion reinforces causality: the project changes first, Nitro observes the change, and execution resumes.</p>
-          <p>Completion is <strong>deliberately calm</strong>. There is no celebration screen only a completed project and a clear record of how Nitro reached the outcome.</p>
-        </Prose>
-        <h2>The outcome</h2>
-        <Prose>
-          <p>The prototype demonstrates an agent that can pursue a complex project outcome while respecting the boundaries of human knowledge and authority.</p>
-          <p>Nitro receives the goal once, navigates the project structure, identifies the active blocker, involves the correct person, waits without losing context, and resumes when project truth changes.</p>
-          <p><strong>The experience can be summarised as:</strong></p>
-          <p className={styles.lines}>
-            The goal persists.<br />
-            The active conflict receives focus.<br />
-            Human authority remains explicit.<br />
-            Resolved work compresses.<br />
-            Nitro continues when it is safe to do so.
-          </p>
-        </Prose>
+        <div id="designing-experience" className="pt-2">
+          <h2>Designing the experience</h2>
+          <Prose>
+            <p>The product contains several levels of project information, but the user should only need to answer one question at any moment:</p>
+            <p><strong>What decision does Nitro need from me now?</strong></p>
+            <p>To support this, resolved work becomes quieter while the active conflict expands.</p>
+            <p>The original goal remains visible throughout the run. Waiting is treated as a valid execution state rather than a failure or indefinite thinking state.</p>
+            <p>Motion reinforces causality: the project changes first, Nitro observes the change, and execution resumes.</p>
+            <p>Completion is <strong>deliberately calm</strong>. There is no celebration screen only a completed project and a clear record of how Nitro reached the outcome.</p>
+          </Prose>
+        </div>
+        <div id="outcome" className="pt-2">
+          <h2>The outcome</h2>
+          <Prose>
+            <p>The prototype demonstrates an agent that can pursue a complex project outcome while respecting the boundaries of human knowledge and authority.</p>
+            <p>Nitro receives the goal once, navigates the project structure, identifies the active blocker, involves the correct person, waits without losing context, and resumes when project truth changes.</p>
+            <p><strong>The experience can be summarised as:</strong></p>
+            <p className={styles.lines}>
+              The goal persists.<br />
+              The active conflict receives focus.<br />
+              Human authority remains explicit.<br />
+              Resolved work compresses.<br />
+              Nitro continues when it is safe to do so.
+            </p>
+          </Prose>
+        </div>
       </section>
 
-      <CaseStudyMedia background="section-image-3-bg.png" foreground="section-image-3-fg.png" overlay="gray" foregroundClass={styles.mediaMid} />
+      <CaseStudyMedia background="section-image-3-bg.webp" foreground="section-image-3-fg.webp" overlay="gray" foregroundClass={styles.mediaMid} />
 
-      <section className={styles.section}>
+      <section id="learnings" className={styles.section}>
         <h2>What I learned</h2>
         <Prose>
           <p>Trustworthy agentic UX is not about removing people from the process.</p>
@@ -190,32 +215,25 @@ function ThoughtsView() {
 }
 
 function OpenWorkingAppButton() {
-  const reduce = useReducedMotion();
-  const hover = reduce ? undefined : { y: -1, scale: 1.04 };
-  const tap = reduce ? undefined : { scale: 0.97 };
-
   return (
-    <motion.a
+    <a
       className={`home-action home-action-primary ${styles.workingApp}`}
       href={PROTOTYPE_URL}
       target="_blank"
       rel="noreferrer"
-      whileHover={hover}
-      whileTap={tap}
-      transition={motionSpring.press}
     >
       <span>Open working app</span>
       <svg data-icon="inline-end" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M17.6389 16.6999H2.36111L10 3.30003L17.6389 16.6999Z" fill="currentColor" />
       </svg>
-    </motion.a>
+    </a>
   );
 }
 
 function OutcomeView() {
   return (
     <div className={styles.contentStack}>
-      <section className={styles.section}>
+      <section id="story-arc" className={styles.section}>
         <h2>The Story Arc</h2>
         <video className={styles.video} controls preload="none" poster={`${ASSET_ROOT}/walkthrough-poster.jpg`}>
           <source src={`${ASSET_ROOT}/walkthrough.mp4#t=0.1`} type="video/mp4" />
@@ -230,7 +248,7 @@ function OutcomeView() {
         </Prose>
       </section>
 
-      <section className={styles.section}>
+      <section id="figma-embed" className={styles.section}>
         <h2>Figma embed</h2>
         <div className={styles.figmaFrame}>
           <iframe title="Rocketlane Agentic UX design file" loading="lazy" allowFullScreen src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGMA_URL)}`} />
@@ -241,7 +259,7 @@ function OutcomeView() {
         </Prose>
       </section>
 
-      <section className={styles.section}>
+      <section id="how-to-use" className={styles.section}>
         <h2>How to use the prototype.</h2>
         <div className={styles.ctaRow}>
           <a className={styles.ctaLabel} href={PROTOTYPE_URL} target="_blank" rel="noreferrer">
@@ -267,7 +285,7 @@ function OutcomeView() {
         </Prose>
       </section>
 
-      <section className={styles.section}>
+      <section id="field-notes" className={styles.section}>
         <h2>Field Notes</h2>
         <Prose>
           <p>
@@ -293,6 +311,7 @@ export function RocketlaneCaseStudy() {
 
   return (
     <div className={`app-shell ${styles.shell}`}>
+      <CaseStudyScrubber chapters={view === "thoughts" ? ROCKETLANE_THOUGHTS_CHAPTERS : ROCKETLANE_OUTCOME_CHAPTERS} />
       <article className={`content-rail ${styles.page}`}>
         <div className={styles.top}>
           <SiteHeader variant="page" follow={false} />

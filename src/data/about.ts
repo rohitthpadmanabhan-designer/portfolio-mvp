@@ -219,7 +219,7 @@ export const stackGroups: StackGroup[] = [
       { name: 'Canva', use: 'Marketing Collaterals', icon: '/assets/about/canva.png' },
       { name: 'Paper', use: 'Design + Code', icon: '/assets/about/paper.png' },
       { name: 'Claude', use: 'Research', icon: '/assets/about/claude.png' },
-      { name: 'Lovable', use: 'Vibe Design', icon: '/assets/about/lovable.png' },
+      { name: 'Lovable', use: 'Vibe Design', icon: '/assets/about/lovable.webp' },
       { name: 'Emergent', use: 'Vibe Design', icon: '/assets/about/emergent.png' },
       { name: 'Cursor', use: 'Agent', icon: '/assets/about/cursor.png' },
       { name: 'ChatGPT', use: 'Generative AI', icon: '/assets/about/chatgpt.png' },
@@ -245,7 +245,7 @@ export const stackGroups: StackGroup[] = [
       { name: 'Grok Build', use: 'CLI', icon: '/assets/about/grok-build.png' },
       { name: 'Shadcn', use: 'Design System', icon: '/assets/about/shadcn.png' },
       { name: 'Svelte', use: 'Kit', icon: '/assets/about/svelte.png' },
-      { name: 'Codex', use: 'Agent', icon: '/assets/about/codex.png' },
+      { name: 'Codex', use: 'Agent', icon: '/assets/about/codex.webp' },
     ],
   },
 ]

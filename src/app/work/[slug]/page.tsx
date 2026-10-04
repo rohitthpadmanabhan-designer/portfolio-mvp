@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { PortableText, type PortableTextComponents } from "@portabletext/react"
 import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/site-header"
@@ -51,12 +52,13 @@ export default async function WorkCaseStudyPage({
         <SiteHeader variant="page" title={study.title} follow={false} />
         <article className="work-case-study">
           {study.cover ? (
-            <img
+            <Image
               className="work-case-study-cover"
               src={study.cover}
               alt={study.coverAlt ?? study.title}
               width={648}
               height={360}
+              sizes="(max-width: 720px) calc(100vw - 40px), 648px"
             />
           ) : null}
           <p className="work-case-study-lede">{study.description}</p>

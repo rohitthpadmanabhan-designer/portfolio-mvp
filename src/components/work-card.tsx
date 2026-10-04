@@ -1,11 +1,5 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { motionSpring } from "@/lib/motion";
-
-const MotionLink = motion.create(Link);
-const MotionAnchor = motion.a;
 
 export function WorkCard({
   title,
@@ -22,28 +16,35 @@ export function WorkCard({
   href: string;
   external?: boolean;
 }) {
-  const reduce = useReducedMotion();
-  const hover = reduce ? undefined : { y: -2, scale: 1.015 };
-  const tap = reduce ? undefined : { y: 0, scale: 0.99 };
-  const Card = external ? MotionAnchor : MotionLink;
-
-  return (
-    <Card
-      className="work-card"
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      whileHover={hover}
-      whileTap={tap}
-      whileFocus={hover}
-      transition={motionSpring.press}
-    >
+  const body = (
+    <>
       <div className="work-card-media">
-        <img className="work-card-image" src={image} alt={imageAlt} width={616} height={332} />
+        <Image
+          className="work-card-image"
+          src={image}
+          alt={imageAlt}
+          fill
+          sizes="(max-width: 720px) calc(100vw - 40px), 316px"
+        />
       </div>
       <div className="work-card-copy">
         <h3>{title}</h3>
         <p>{description}</p>
       </div>
-    </Card>
+    </>
+  );
+
+  if (external) {
+    return (
+      <a className="work-card" href={href} target="_blank" rel="noopener noreferrer">
+        {body}
+      </a>
+    );
+  }
+
+  return (
+    <Link className="work-card" href={href}>
+      {body}
+    </Link>
   );
 }

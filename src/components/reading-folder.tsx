@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { folderFlapTransition, folderItemTransition, useFolderOpen } from "@/components/thought-folder-card";
 import { motionSpring } from "@/lib/motion";
 
@@ -9,19 +10,19 @@ const books = {
     rest: { rotate: 6, x: 0, y: 0 },
     open: { rotate: -8, x: -36, y: -48 },
     spring: motionSpring.folderPageLeft,
-    src: "/assets/thoughts/atomic-habits.png",
+    src: "/assets/thoughts/atomic-habits.webp",
   },
   clarity: {
     rest: { rotate: -4, x: 0, y: 0 },
     open: { rotate: 1, x: 2, y: -64 },
     spring: motionSpring.folderPageCenter,
-    src: "/assets/thoughts/book-of-clarity.png",
+    src: "/assets/thoughts/book-of-clarity.webp",
   },
   war: {
     rest: { rotate: 2, x: 0, y: 0 },
     open: { rotate: 9, x: 40, y: -52 },
     spring: motionSpring.folderPageRight,
-    src: "/assets/thoughts/art-of-war.png",
+    src: "/assets/thoughts/art-of-war.webp",
   },
 } as const;
 
@@ -36,7 +37,7 @@ function Book({ tone }: { tone: keyof typeof books }) {
       animate={open ? pose.open : pose.rest}
       transition={folderItemTransition(open, reduce, pose.spring)}
     >
-      <img src={pose.src} alt="" />
+      <Image src={pose.src} alt="" width={100} height={140} />
     </motion.div>
   );
 }

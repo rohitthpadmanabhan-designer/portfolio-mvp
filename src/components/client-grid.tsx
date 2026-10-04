@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { motionSpring } from "@/lib/motion";
+import { useState } from "react";
 
 const clients = [
   {
@@ -48,28 +47,42 @@ const clients = [
   },
 ] as const;
 
-export function ClientGrid() {
-  const reduce = useReducedMotion();
-  const hover = reduce ? undefined : { scale: 1.08 };
-  const tap = reduce ? undefined : { scale: 0.98 };
+function ClientCell({
+  name,
+  dark,
+  light,
+  darkColor,
+  lightColor,
+}: (typeof clients)[number]) {
+  const [showColor, setShowColor] = useState(false);
 
+  return (
+    <div className="client-cell" onPointerEnter={() => setShowColor(true)}>
+      <span className="client-logo-motion">
+        <span className="client-logo-stack">
+          <img className="client-logo client-logo-mono client-logo-dark" src={dark} alt={name} />
+          <img className="client-logo client-logo-mono client-logo-light" src={light} alt="" />
+          {showColor ? (
+            <>
+              <img className="client-logo client-logo-color client-logo-dark" src={darkColor} alt="" />
+              <img className="client-logo client-logo-color client-logo-light" src={lightColor} alt="" />
+            </>
+          ) : null}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+export function ClientGrid() {
   return (
     <section className="clients" aria-labelledby="clients-title">
       <h2 id="clients-title">
         Selected <strong>teams</strong> I&apos;ve designed with
       </h2>
       <div className="client-grid">
-        {clients.map(({ name, dark, light, darkColor, lightColor }) => (
-          <div className="client-cell" key={name}>
-            <motion.span className="client-logo-motion" whileHover={hover} whileTap={tap} transition={motionSpring.press}>
-              <span className="client-logo-stack">
-                <img className="client-logo client-logo-mono client-logo-dark" src={dark} alt={name} />
-                <img className="client-logo client-logo-mono client-logo-light" src={light} alt={name} />
-                <img className="client-logo client-logo-color client-logo-dark" src={darkColor} alt="" />
-                <img className="client-logo client-logo-color client-logo-light" src={lightColor} alt="" />
-              </span>
-            </motion.span>
-          </div>
+        {clients.map((client) => (
+          <ClientCell key={client.name} {...client} />
         ))}
       </div>
     </section>

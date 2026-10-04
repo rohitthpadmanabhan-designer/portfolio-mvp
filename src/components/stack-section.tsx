@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import {
   Accordion,
@@ -16,7 +17,7 @@ function StackGroupList({ group }: { group: StackGroup }) {
       <div className="stack-grid">
         {group.items.map((item) => (
           <article className="stack-item" key={`${group.title}-${item.name}`}>
-            <img src={item.icon} alt="" width="48" height="48" />
+            <Image src={item.icon} alt="" width={48} height={48} />
             <div>
               <h4>{item.name}</h4>
               <p>{item.use}</p>

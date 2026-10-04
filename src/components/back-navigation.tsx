@@ -52,7 +52,10 @@ export function BackNavigationProvider({ children }: { children: ReactNode }) {
   }, [pathname, router]);
 
   useEffect(() => {
-    if (!canBack) return;
+    if (!canBack) {
+      x.set(0);
+      return;
+    }
 
     const onPointerDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -100,6 +103,8 @@ export function BackNavigationProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("pointercancel", onPointerUp);
     };
   }, [back, canBack, x]);
+
+  if (!canBack) return children;
 
   return (
     <motion.div className="back-swipe-frame" style={{ x }}>

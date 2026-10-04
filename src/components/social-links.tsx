@@ -1,8 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import { motionSpring } from "@/lib/motion";
-
 const links = [
   {
     href: "https://www.linkedin.com/in/rohitth-padmanabhan-0a6614ba/",
@@ -46,26 +41,19 @@ const links = [
 ] as const;
 
 export function SocialLinks() {
-  const reduce = useReducedMotion();
-  const hover = reduce ? undefined : { y: -2, scale: 1.12 };
-  const tap = reduce ? undefined : { scale: 0.92 };
-
   return (
     <nav className="social-links" aria-label="Social links">
       {links.map((link) => (
-        <motion.a
+        <a
           key={link.label}
           href={link.href}
           aria-label={link.label}
           data-network={link.network}
           target="_blank"
           rel="noopener noreferrer"
-          whileHover={hover}
-          whileTap={tap}
-          transition={motionSpring.press}
         >
           {link.icon}
-        </motion.a>
+        </a>
       ))}
     </nav>
   );

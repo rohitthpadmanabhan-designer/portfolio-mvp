@@ -1,9 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useSyncExternalStore } from "react";
 import { getAmbientPlayer, getAmbientPlaying, subscribeAmbient } from "@/lib/ambient-audio";
-import { motionSpring } from "@/lib/motion";
 
 function VolumeOnIcon() {
   return (
@@ -45,20 +43,13 @@ function VolumeOffIcon() {
 
 export function ListeningControl() {
   const isPlaying = useSyncExternalStore(subscribeAmbient, getAmbientPlaying, () => false);
-  const reduce = useReducedMotion();
-  const hover = reduce ? undefined : { y: -2, scale: 1.12 };
-  const tap = reduce ? undefined : { scale: 0.92 };
 
   const toggleAudio = useCallback(async () => {
     await getAmbientPlayer().toggle();
   }, []);
 
-  useEffect(() => {
-    void getAmbientPlayer().startIfWanted();
-  }, []);
-
   return (
-    <motion.button
+    <button
       type="button"
       className="listening-control"
       aria-pressed={isPlaying}
@@ -66,12 +57,9 @@ export function ListeningControl() {
       onClick={() => {
         void toggleAudio();
       }}
-      whileHover={hover}
-      whileTap={tap}
-      transition={motionSpring.press}
       data-playing={isPlaying}
     >
       {isPlaying ? <VolumeOnIcon /> : <VolumeOffIcon />}
-    </motion.button>
+    </button>
   );
 }

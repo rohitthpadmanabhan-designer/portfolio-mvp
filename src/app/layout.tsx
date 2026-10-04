@@ -1,9 +1,31 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { BackNavigationProvider } from "@/components/back-navigation";
 import { SiteChrome } from "@/components/site-chrome";
 import { ThemeProvider } from "@/components/theme-toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 
 const siteUrl = process.env.NODE_ENV === "production"
   ? "https://rohitth.space"
@@ -44,7 +66,7 @@ const themeScript = `try{const t=localStorage.getItem('portfolio-theme');if(t===
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning data-scroll-behavior="smooth">
       <head><meta name="theme-color" content="#171717" /><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <TooltipProvider delay={250} timeout={100}>

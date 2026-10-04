@@ -63,7 +63,7 @@
 .stack-item p { margin:4px 0 0; color:var(--text-muted); font-size:13px; font-weight:500; line-height:20px; letter-spacing:-.006em; white-space:nowrap; }
 .principle { width:387px; max-width:100%; margin-top:64px; color:var(--text-muted); font-size:32px; font-weight:500; line-height:40px; letter-spacing:-.005em; }
 .principle strong { color:var(--text); font-weight:inherit; }
-.scroll-fade { position:fixed; z-index:8; inset:auto 0 0; height:112px; pointer-events:none; background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--page) 76%,transparent) 68%,var(--page)); opacity:0; transition:opacity var(--motion-duration-standard) var(--motion-ease-standard); }
+.scroll-fade { position:fixed; z-index:8; inset:auto 0 0; height:112px; pointer-events:none; contain:strict; background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--page) 76%,transparent) 68%,var(--page)); opacity:0; transition:opacity var(--motion-duration-standard) var(--motion-ease-standard); }
 .scroll-fade.is-visible { opacity:1; }
 .thoughts-shell { padding-bottom:148px; }
 .thoughts-rail { display:flex; flex-direction:column; gap:36px; }
@@ -125,12 +125,15 @@
   pointer-events:none;
 }
 .writing-folder-glass {
-  backdrop-filter:blur(25px);
-  -webkit-backdrop-filter:blur(25px);
+  background:color-mix(in srgb,var(--page) 48%,transparent);
   mask-image:url("/assets/thoughts/writing-folder-front.svg");
   mask-mode:alpha;
   mask-size:100% 100%;
   mask-repeat:no-repeat;
+}
+.thought-folder-card:not([data-open='true']) .writing-folder-glass {
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
 }
 .writing-folder-front { display:block; }
 .reading-folder-back { position:absolute; inset:0; z-index:0; object-fit:fill; }
@@ -233,6 +236,23 @@
   .thought-row h3,.thought-row p { font-size:14px; line-height:20px; }
   .project-row p { font-size:14px; line-height:20px; }
 }
-@media (prefers-reduced-motion:reduce) { .animated-signature path { fill-opacity:1; opacity:1; } .experience-item [data-slot='accordion-content'],.stack-section [data-slot='accordion-content'] { animation:none; } .writing-folder-front { backdrop-filter:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .animated-signature path { fill-opacity:1; opacity:1; }
+  .experience-item [data-slot='accordion-content'],.stack-section [data-slot='accordion-content'] { animation:none; }
+  .writing-folder-glass { backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .home-action-primary:hover,
+  .home-action-primary:active,
+  .social-links a:hover,
+  .social-links a:focus-visible,
+  .social-links a:active,
+  .listening-control:hover,
+  .listening-control:focus-visible,
+  .listening-control:active,
+  .client-cell:hover .client-logo-motion,
+  .client-cell:active .client-logo-motion,
+  .work-card:hover,
+  .work-card:focus-visible,
+  .work-card:active { transform:none; }
+}
 @media print { .about-shell { padding-bottom:24px; } .dock,.scroll-fade,.resume-button,.theme-toggle,.social-links { display:none !important; } }
 

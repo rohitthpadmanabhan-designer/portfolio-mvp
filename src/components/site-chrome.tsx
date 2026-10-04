@@ -18,7 +18,7 @@ export function SiteChrome() {
       return
     }
 
-    void player.startIfWanted()
+    player.prepareIfWanted()
 
     const onVisibility = () => {
       if (document.hidden) player.pauseForBackground()

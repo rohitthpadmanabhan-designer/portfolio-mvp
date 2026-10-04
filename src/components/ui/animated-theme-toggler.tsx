@@ -244,7 +244,8 @@ export const AnimatedThemeToggler = ({
 
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof document.startViewTransition !== "function"
+      typeof document.startViewTransition !== "function" ||
+      document.documentElement.scrollHeight > 4000
     ) {
       applyTheme()
       return

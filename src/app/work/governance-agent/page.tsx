@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rocketlane — Project Governing Agent",
     description: "From one project instruction to a trustworthy, human-governed agent workflow.",
-    images: ["/assets/work/rocketlane/section-image-1-bg.png"],
+    images: ["/assets/work/rocketlane/section-image-1-bg.webp"],
   },
 };
 

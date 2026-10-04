@@ -1,19 +1,27 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function ScrollFade() {
   const pathname = usePathname();
-  const [visible, setVisible] = useState(false);
+  const fadeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const node = fadeRef.current;
+    if (!node) return;
+
     let frame = 0;
+    let visible = false;
+
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const page = document.documentElement;
-        setVisible(scrollY > 12 && scrollY + innerHeight < page.scrollHeight - 12);
+        const next = scrollY > 12 && scrollY + innerHeight < page.scrollHeight - 12;
+        if (next === visible) return;
+        visible = next;
+        node.classList.toggle("is-visible", next);
       });
     };
 
@@ -31,5 +39,5 @@ export function ScrollFade() {
     };
   }, [pathname]);
 
-  return <div className={`scroll-fade ${visible ? "is-visible" : ""}`} aria-hidden="true" />;
+  return <div ref={fadeRef} className="scroll-fade" aria-hidden="true" />;
 }

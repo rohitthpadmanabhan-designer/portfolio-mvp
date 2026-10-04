@@ -50,7 +50,7 @@ class AmbientPlayer {
 
     const audio = new Audio(AMBIENT_SRC);
     audio.loop = true;
-    audio.preload = "metadata";
+    audio.preload = "none";
     audio.volume = 0;
     audio.setAttribute("playsinline", "true");
     this.audio = audio;
@@ -117,6 +117,14 @@ class AmbientPlayer {
     return true;
   }
 
+  prepareIfWanted() {
+    if (!this.wantsPlayback()) {
+      this.setPlaying(false);
+      return;
+    }
+    this.bindUnlock();
+  }
+
   async startIfWanted() {
     if (!this.wantsPlayback()) {
       this.setPlaying(false);
@@ -127,7 +135,9 @@ class AmbientPlayer {
       this.audio.volume = AMBIENT_VOLUME;
       return true;
     }
-    return this.start();
+
+    this.bindUnlock();
+    return false;
   }
 
   stop() {
@@ -183,6 +193,7 @@ function getBrowserPlayer() {
 const serverStub = {
   start: async () => false,
   startIfWanted: async () => false,
+  prepareIfWanted: () => {},
   stop: () => {},
   toggle: async () => false,
   isPlaying: () => false,
