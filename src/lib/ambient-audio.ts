@@ -74,7 +74,7 @@ class AmbientPlayer {
 
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / FADE_MS);
-      audio.volume = from + (to - from) * t;
+      audio.volume = Math.min(1, Math.max(0, from + (to - from) * t));
       if (t < 1) {
         this.fadeFrame = requestAnimationFrame(step);
         return;

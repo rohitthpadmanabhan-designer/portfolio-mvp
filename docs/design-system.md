@@ -63,7 +63,7 @@ Paid ReUI blocks need `REUI_LICENSE_KEY` in `.env.local` and the authenticated `
 - Primary content rail: `648px`
 - Desktop page inset: `36px` top and `24px` horizontal safety padding
 - Major vertical section gap: `36px`
-- Bottom dock fixed and centered
+- Bottom dock fixed and centered. Tray is locked glass: dark `rgb(51 51 51 / 56%)`, light `rgb(247 247 247 / 78%)` with `--dock-glass` blur. Do not restyle per route.
 - Mobile breakpoint: `720px`; narrow-grid breakpoint: `440px`
 
 ### Typography
@@ -89,6 +89,7 @@ Paid ReUI blocks need `REUI_LICENSE_KEY` in `.env.local` and the authenticated `
 | `--stroke` | `#333333` | Soft borders |
 | `--stroke-strong` | `#5c5c5c` | Grid borders |
 | `--accent` | `#e16614` | Brand / active navigation |
+| `--dock-background` | `rgb(51 51 51 / 56%)` | Dock tray. Light: `rgb(247 247 247 / 78%)` plus `--dock-glass` |
 | `--success` | `#1fc16b` | Availability status |
 
 Radius scale: `6px`, `10px`, and `16px`.

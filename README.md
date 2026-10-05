@@ -21,7 +21,7 @@ pnpm dev
 
 Open `http://localhost:5173` (also `http://127.0.0.1:5173`).
 
-This is a Next.js application with Home, Work, About, and Thoughts routes. The component catalog is `http://localhost:5173/design-system`.
+This is a Next.js application with Home, Work, About, Thoughts, and Experiments routes. The component catalog is `http://localhost:5173/design-system`.
 
 Publish work from `http://localhost:5173/admin`: sign in, open a collection, write a case study, mark it Featured if it should sit in the cover row, then Publish. That is the daily tool. `/studio` is optional and not required.
 
@@ -55,7 +55,7 @@ pnpm start     # Serve the production build on port 3000
 ## Design source
 
 - Figma file: [Portfolio — Minimal](https://www.figma.com/design/nM7eoKE0XkUYemC361A4bA/Portfolio---Minimal?node-id=15-4)
-- Implemented routes: Home, Work, About, and Thoughts
+- Implemented routes: Home, Work, About, Thoughts, and Experiments
 - Current design notes: [docs/design-system.md](docs/design-system.md)
 - Continuation plan: [docs/roadmap.md](docs/roadmap.md)
 
