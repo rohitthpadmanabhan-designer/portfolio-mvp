@@ -14,7 +14,7 @@ function HeaderControl({ variant }: { variant: HeaderVariant }) {
   if (variant === "home") return <AvailabilityStatus />;
   if (variant === "page") {
     return (
-      <a className="follow-link" href="https://x.com/RohitthUX" target="_blank" rel="noreferrer" aria-label="Follow me on X">
+      <a className="follow-link" href="https://x.com/heyrohitth" target="_blank" rel="noreferrer" aria-label="Follow me on X">
         Follow me on{" "}
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path

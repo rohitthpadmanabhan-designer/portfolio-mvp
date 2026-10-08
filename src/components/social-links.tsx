@@ -1,6 +1,6 @@
 const links = [
   {
-    href: "https://www.linkedin.com/in/rohitth-padmanabhan-0a6614ba/",
+    href: "https://www.linkedin.com/in/rohitth-padmanabhan-0a6614ba/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bccnxsb0xROaCe7bHdIIjCA%3D%3D",
     label: "LinkedIn",
     network: "linkedin",
     icon: (
@@ -26,7 +26,7 @@ const links = [
     ),
   },
   {
-    href: "https://x.com/RohitthUX",
+    href: "https://x.com/heyrohitth",
     label: "X",
     network: "x",
     icon: (

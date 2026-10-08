@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         url: "/assets/og-cover.png",
         width: 1894,
         height: 754,
-        alt: "RohitthUX Portfolio",
+        alt: "Rohitth Portfolio",
       },
     ],
     type: "website",
@@ -58,6 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: "Rohitth — Product Designer and Founder",
+    creator: "@heyrohitth",
     images: ["/assets/og-cover.png"],
   },
 };
