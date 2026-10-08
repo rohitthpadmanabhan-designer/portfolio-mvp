@@ -19,7 +19,7 @@ export function WritingScrubber({ chapters }: WritingScrubberProps) {
         chapters={chapters}
         currentIndex={currentIdx}
         onSelect={scrollToChapter}
-        side="right"
+        side="left"
       />
     </aside>
   );
