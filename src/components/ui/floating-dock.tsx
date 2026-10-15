@@ -53,6 +53,7 @@ export function FloatingDock({
       aria-label="Primary navigation"
       onMouseMove={magnify ? (event) => mouseX.set(event.clientX) : undefined}
       onMouseLeave={magnify ? () => mouseX.set(Number.POSITIVE_INFINITY) : undefined}
+      data-slot="dock"
       className={cn("dock", desktopClassName)}
     >
       {items.map((item) =>

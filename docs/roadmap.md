@@ -7,7 +7,7 @@ The repository now uses Next.js App Router. Home, Work, About, and Thoughts are 
 1. Review the migrated pages before publishing.
 2. Continue Thoughts as its own route; decide its content model before adding a CMS.
 3. Connect real social and case-study destinations when supplied.
-4. Define Experiments, Gallery, and Listening behavior before implementing those routes.
+4. Define Gallery and Listening behavior before implementing those routes.
 5. Add automated component and route tests as reusable behavior expands.
 
 ## Before implementing a Figma screen
@@ -21,7 +21,7 @@ The repository now uses Next.js App Router. Home, Work, About, and Thoughts are 
 ## Known placeholders
 
 - Social links currently use local hash URLs.
-- Home, Work, About, and Thoughts dock items navigate; Experiments, Gallery, and Listening are placeholders.
+- Home, Work, About, Thoughts, and Experiments dock items navigate; Gallery and Listening are placeholders.
 - Theme preference is persisted locally.
 - Thoughts suggestion submission is a front-end prototype and has no backend persistence.
 - Work cards still use hash destinations for unfinished studies.
