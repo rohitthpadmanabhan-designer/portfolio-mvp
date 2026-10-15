@@ -276,23 +276,15 @@ h1 { font: 400 32px/40px var(--font-display); letter-spacing: -.005em; }
   to { opacity: 1; }
 }
 
-/* Chapter scrubber. The rail sits in the margin beside the 648px content column.
-   The preview opens away from the article, so each `left` value keeps that
-   210px card, its 12px gap, and a 24px screen margin inside the viewport. */
-.case-study-scrubber-rail {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  left: max(246px, calc(50vw - 324px - 84px));
-  z-index: 30;
-  display: none;
-}
-
+/* Chapter scrubber. One placement for case studies and writing: left of the
+   648px column. `left` keeps the 210px card, 12px gap, and 24px screen margin
+   inside the viewport when the tooltip opens away from the article. */
+.case-study-scrubber-rail,
 .writing-scrubber-rail {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  left: min(calc(100vw - 286px), calc(50vw + 324px + 44px));
+  left: max(246px, calc(50vw - 324px - 84px));
   z-index: 30;
   display: none;
 }
