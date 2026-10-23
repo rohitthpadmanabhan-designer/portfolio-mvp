@@ -1,4 +1,4 @@
-/** Open Graph / Twitter card image. Regenerate with `pnpm generate:og` from `public/assets/social-banner.svg`. */
+/** Open Graph / Twitter card image. Regenerate with `pnpm generate:og` from `public/assets/Cover.png`. */
 export const siteOpenGraphImage = {
   url: "/assets/og-cover.png",
   width: 1200,
