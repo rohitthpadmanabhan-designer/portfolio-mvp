@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint src",
     "optimize:media": "node scripts/optimize-media.mjs",
+    "generate:og": "node scripts/generate-og-cover.mjs",
     "verify": "pnpm lint && pnpm build"
   },
   "dependencies": {

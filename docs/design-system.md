@@ -108,6 +108,8 @@ Native semantic HTML first. Use installed shadcn/Base UI when keyboard, focus, p
 
 Exact Figma exports live in `public/assets`. Never use expiring Figma MCP URLs in production markup.
 
+**Social preview (Open Graph / LinkedIn / X):** Edit `public/assets/social-banner.svg`, then run `pnpm generate:og` to refresh `public/assets/og-cover.png` (1200×630). Site metadata reads that PNG via `src/lib/site-metadata.ts`.
+
 ## Accessibility
 
 - Icon-only controls need an accessible name

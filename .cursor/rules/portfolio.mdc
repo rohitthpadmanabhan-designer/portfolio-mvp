@@ -32,6 +32,7 @@ Read `README.md`, `docs/design-system.md`, and `docs/roadmap.md` before making s
 - Preserve the 648px desktop content rail unless a referenced screen specifies otherwise.
 - Use exact committed Figma assets from `public/assets` rather than approximating brand marks or icons.
 - Download and commit any newly referenced Figma assets because temporary export URLs expire.
+- Social link previews use `public/assets/og-cover.png`, generated from `public/assets/social-banner.svg` via `pnpm generate:og`. Do not hand-edit the PNG or point metadata at legacy RohitthUX artwork.
 
 ## Shared chrome
 

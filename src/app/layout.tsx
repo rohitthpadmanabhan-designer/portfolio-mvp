@@ -5,6 +5,7 @@ import { BackNavigationProvider } from "@/components/back-navigation";
 import { SiteChrome } from "@/components/site-chrome";
 import { ThemeProvider } from "@/components/theme-toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { siteOpenGraphImage } from "@/lib/site-metadata";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -44,14 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description: "Rohitth — Product Designer and Founder",
-    images: [
-      {
-        url: "/assets/og-cover.png",
-        width: 1894,
-        height: 754,
-        alt: "Rohitth Portfolio",
-      },
-    ],
+    images: [siteOpenGraphImage],
     type: "website",
   },
   twitter: {
@@ -59,7 +53,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: "Rohitth — Product Designer and Founder",
     creator: "@heyrohitth",
-    images: ["/assets/og-cover.png"],
+    images: [siteOpenGraphImage.url],
   },
 };
 
