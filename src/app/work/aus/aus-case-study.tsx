@@ -16,7 +16,7 @@ const AUS_CHAPTERS: Chapter[] = [
   { id: "eligibility", title: "Eligibility summary", meta: "04", description: "Explainable conditions, rules, and threshold exceptions." },
   { id: "submission", title: "Submission readiness", meta: "05", description: "Transforming document uploads into structured evidence." },
   { id: "findings", title: "Findings report", meta: "06", description: "Actionable findings explaining why guidelines passed or failed." },
-  { id: "experience", title: "Designing the UX", meta: "07", description: "Consistent Prudent UI design system & decision focus." },
+  { id: "experience", title: "Designing the experience", meta: "07", description: "Consistent Prudent UI design system & decision focus." },
   { id: "outcome", title: "Outcome & learnings", meta: "08", description: "Why automation feels reliable when reasoning is visible." },
 ];
 
@@ -181,14 +181,15 @@ export function AusCaseStudy() {
                   <p>Clear information groups help brokers verify the scenario without returning to the original application. A persistent summary keeps essential details such as program, loan amount, LTV, DSCR and borrower visible throughout the workflow.</p>
                   <p>This stage is deliberately factual. It confirms what the system will use before those inputs become an eligibility decision.</p>
                 </div>
-                <div id="eligibility">
-                  <h2>Eligibility summary</h2>
-                  <div className="writing-article-copy writing-prose">
-                    <p>The Eligibility Summary explains how the scenario performs against the selected program.</p>
-                    <p>Instead of reducing the result to eligible or ineligible, it shows the conditions influencing the decision. LTV, reserves, DSCR and credit requirements can pass, fail or require an exception.</p>
-                    <p>Every outcome is connected to a reason. A passing condition confirms why the guideline is met. An exception shows the required threshold, the current value and what approval is needed.</p>
-                    <p>The broker can understand the decision before collecting more evidence or discussing the scenario with the borrower.</p>
-                  </div>
+              </section>
+
+              <section id="eligibility" className="writing-article-stack">
+                <h2>Eligibility summary</h2>
+                <div className="writing-article-copy writing-prose">
+                  <p>The Eligibility Summary explains how the scenario performs against the selected program.</p>
+                  <p>Instead of reducing the result to eligible or ineligible, it shows the conditions influencing the decision. LTV, reserves, DSCR and credit requirements can pass, fail or require an exception.</p>
+                  <p>Every outcome is connected to a reason. A passing condition confirms why the guideline is met. An exception shows the required threshold, the current value and what approval is needed.</p>
+                  <p>The broker can understand the decision before collecting more evidence or discussing the scenario with the borrower.</p>
                 </div>
               </section>
 
@@ -214,26 +215,28 @@ export function AusCaseStudy() {
                   </p>
                   <p>Exceptions include a recovery path. Missing evidence can be uploaded, rejected documents replaced and duplicates reviewed. The loan can be registered only when the minimum requirements are met, making readiness a visible product state rather than a judgement the broker makes alone.</p>
                 </div>
-                <div id="findings">
-                  <h2>Findings report</h2>
-                  <div className="writing-article-copy writing-prose">
-                    <p>The Findings Report brings the scenario, evidence and underwriting logic together in one reviewable output.</p>
-                    <p>It separates basic loan information from critical findings and detailed observations. The report can confirm what meets the program, surface exceptions such as DSCR or credit falling below a threshold and identify discrepancies between sources.</p>
-                    <p>The language is designed for action. Instead of saying a value is incorrect, the report explains which sources disagree and what must be confirmed. Instead of displaying an unexplained score, it connects the value to the relevant requirement.</p>
-                    <p>The broker and lender can understand not only the outcome, but the reasoning behind it.</p>
-                  </div>
+              </section>
+
+              <section id="findings" className="writing-article-stack">
+                <h2>Findings report</h2>
+                <div className="writing-article-copy writing-prose">
+                  <p>The Findings Report brings the scenario, evidence and underwriting logic together in one reviewable output.</p>
+                  <p>It separates basic loan information from critical findings and detailed observations. The report can confirm what meets the program, surface exceptions such as DSCR or credit falling below a threshold and identify discrepancies between sources.</p>
+                  <p>The language is designed for action. Instead of saying a value is incorrect, the report explains which sources disagree and what must be confirmed. Instead of displaying an unexplained score, it connects the value to the relevant requirement.</p>
+                  <p>The broker and lender can understand not only the outcome, but the reasoning behind it.</p>
                 </div>
-                <div id="experience">
-                  <h2>Designing the experience</h2>
-                  <div className="writing-article-copy writing-prose">
-                    <p>The product contains a large amount of information, so the most important design decision was often what to show first.</p>
-                    <p>Every stage was organised around one question:</p>
-                    <p>
-                      <span className="writing-emphasis">What decision does the broker need to make here?</span>
-                    </p>
-                    <p>In the application, it is whether the facts are correct. In eligibility, whether the scenario can proceed. In submission, what evidence must be resolved. In the report, how the conclusion should be understood and acted on.</p>
-                    <p>I developed repeated patterns for navigation, loan summaries, findings, document states, alerts, progress and gated actions through Prudent UI. This gave the entire journey one consistent interaction language, especially while AI work moved between pending, completed and blocked states.</p>
-                  </div>
+              </section>
+
+              <section id="experience" className="writing-article-stack">
+                <h2>Designing the experience</h2>
+                <div className="writing-article-copy writing-prose">
+                  <p>The product contains a large amount of information, so the most important design decision was often what to show first.</p>
+                  <p>Every stage was organised around one question:</p>
+                  <p>
+                    <span className="writing-emphasis">What decision does the broker need to make here?</span>
+                  </p>
+                  <p>In the application, it is whether the facts are correct. In eligibility, whether the scenario can proceed. In submission, what evidence must be resolved. In the report, how the conclusion should be understood and acted on.</p>
+                  <p>I developed repeated patterns for navigation, loan summaries, findings, document states, alerts, progress and gated actions through Prudent UI. This gave the entire journey one consistent interaction language, especially while AI work moved between pending, completed and blocked states.</p>
                 </div>
               </section>
 

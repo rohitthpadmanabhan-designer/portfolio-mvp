@@ -14,7 +14,7 @@ const ROCKETLANE_THOUGHTS_CHAPTERS: Chapter[] = [
   { id: "product-structure", title: "Product structure", meta: "03", description: "Execution loop between Agent and Canvas truth." },
   { id: "first-conflict", title: "The first conflict", meta: "04", description: "Missing time entries and durable waiting states." },
   { id: "second-conflict", title: "The second conflict", meta: "05", description: "Navigating readiness versus formal sign-off authority." },
-  { id: "designing-experience", title: "Designing the UX", meta: "06", description: "Surfacing only the decision that matters now." },
+  { id: "designing-experience", title: "Designing the experience", meta: "06", description: "Surfacing only the decision that matters now." },
   { id: "outcome", title: "The outcome", meta: "07", description: "Human authority explicit, resolved work compressed." },
   { id: "learnings", title: "What I learned", meta: "08", description: "Holding complexity while keeping human responsibility clear." },
 ];
@@ -142,19 +142,20 @@ function ThoughtsView() {
           <p>The Canvas shows the underlying project truth: tasks, owners, time entries, dependencies, evidence, and status changes.</p>
           <p>Every meaningful <strong>Agent action</strong> produces a corresponding change in the Canvas, without both surfaces repeating the same information.</p>
         </Prose>
-        <div id="first-conflict" className="pt-2">
-          <h2>The first conflict</h2>
-          <Prose>
-            <p>Nitro begins with the instruction:</p>
-            <p><strong>“Complete CLM implementation.”</strong></p>
-            <p>While traversing Business Go Live and Customer UAT, it reaches UAT Validation and finds that Sarah Mitchell has logged 0h.</p>
-            <p>The task cannot be completed without an actual time entry. Nitro understands what is missing, but it cannot invent a value owned by Sarah.</p>
-            <p>Instead, it explains the blocker and offers the smallest necessary intervention: request the missing time.</p>
-            <p>Once the request is sent, the task moves into a durable waiting state. The goal remains active, the current owner is visible, and the request can be traced or resent.</p>
-            <p>When Sarah later logs 6.5h in the project, Nitro observes the change, verifies the task, and resumes automatically.</p>
-            <p>The project manager does not need to say <strong>“continue.”</strong></p>
-          </Prose>
-        </div>
+      </section>
+
+      <section id="first-conflict" className={styles.section}>
+        <h2>The first conflict</h2>
+        <Prose>
+          <p>Nitro begins with the instruction:</p>
+          <p><strong>“Complete CLM implementation.”</strong></p>
+          <p>While traversing Business Go Live and Customer UAT, it reaches UAT Validation and finds that Sarah Mitchell has logged 0h.</p>
+          <p>The task cannot be completed without an actual time entry. Nitro understands what is missing, but it cannot invent a value owned by Sarah.</p>
+          <p>Instead, it explains the blocker and offers the smallest necessary intervention: request the missing time.</p>
+          <p>Once the request is sent, the task moves into a durable waiting state. The goal remains active, the current owner is visible, and the request can be traced or resent.</p>
+          <p>When Sarah later logs 6.5h in the project, Nitro observes the change, verifies the task, and resumes automatically.</p>
+          <p>The project manager does not need to say <strong>“continue.”</strong></p>
+        </Prose>
       </section>
 
       <CaseStudyMedia background="section-image-2-bg.webp" foreground="section-image-2-fg.webp" overlay="gray" foregroundClass={styles.mediaNarrow} />
@@ -170,32 +171,34 @@ function ThoughtsView() {
           <p>Once sign-off arrives, Nitro verifies the decision and resolves the remaining chain:</p>
           <p><strong>UAT Sign-off → Go-Live GO/No GO review → Business Go Live → CLM Implementation</strong></p>
         </Prose>
-        <div id="designing-experience" className="pt-2">
-          <h2>Designing the experience</h2>
-          <Prose>
-            <p>The product contains several levels of project information, but the user should only need to answer one question at any moment:</p>
-            <p><strong>What decision does Nitro need from me now?</strong></p>
-            <p>To support this, resolved work becomes quieter while the active conflict expands.</p>
-            <p>The original goal remains visible throughout the run. Waiting is treated as a valid execution state rather than a failure or indefinite thinking state.</p>
-            <p>Motion reinforces causality: the project changes first, Nitro observes the change, and execution resumes.</p>
-            <p>Completion is <strong>deliberately calm</strong>. There is no celebration screen only a completed project and a clear record of how Nitro reached the outcome.</p>
-          </Prose>
-        </div>
-        <div id="outcome" className="pt-2">
-          <h2>The outcome</h2>
-          <Prose>
-            <p>The prototype demonstrates an agent that can pursue a complex project outcome while respecting the boundaries of human knowledge and authority.</p>
-            <p>Nitro receives the goal once, navigates the project structure, identifies the active blocker, involves the correct person, waits without losing context, and resumes when project truth changes.</p>
-            <p><strong>The experience can be summarised as:</strong></p>
-            <p className={styles.lines}>
-              The goal persists.<br />
-              The active conflict receives focus.<br />
-              Human authority remains explicit.<br />
-              Resolved work compresses.<br />
-              Nitro continues when it is safe to do so.
-            </p>
-          </Prose>
-        </div>
+      </section>
+
+      <section id="designing-experience" className={styles.section}>
+        <h2>Designing the experience</h2>
+        <Prose>
+          <p>The product contains several levels of project information, but the user should only need to answer one question at any moment:</p>
+          <p><strong>What decision does Nitro need from me now?</strong></p>
+          <p>To support this, resolved work becomes quieter while the active conflict expands.</p>
+          <p>The original goal remains visible throughout the run. Waiting is treated as a valid execution state rather than a failure or indefinite thinking state.</p>
+          <p>Motion reinforces causality: the project changes first, Nitro observes the change, and execution resumes.</p>
+          <p>Completion is <strong>deliberately calm</strong>. There is no celebration screen only a completed project and a clear record of how Nitro reached the outcome.</p>
+        </Prose>
+      </section>
+
+      <section id="outcome" className={styles.section}>
+        <h2>The outcome</h2>
+        <Prose>
+          <p>The prototype demonstrates an agent that can pursue a complex project outcome while respecting the boundaries of human knowledge and authority.</p>
+          <p>Nitro receives the goal once, navigates the project structure, identifies the active blocker, involves the correct person, waits without losing context, and resumes when project truth changes.</p>
+          <p><strong>The experience can be summarised as:</strong></p>
+          <p className={styles.lines}>
+            The goal persists.<br />
+            The active conflict receives focus.<br />
+            Human authority remains explicit.<br />
+            Resolved work compresses.<br />
+            Nitro continues when it is safe to do so.
+          </p>
+        </Prose>
       </section>
 
       <CaseStudyMedia background="section-image-3-bg.webp" foreground="section-image-3-fg.webp" overlay="gray" foregroundClass={styles.mediaMid} />
