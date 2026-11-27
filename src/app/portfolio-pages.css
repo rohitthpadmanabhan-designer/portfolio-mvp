@@ -309,3 +309,28 @@
 }
 @media print { .about-shell { padding-bottom:24px; } .dock,.scroll-fade,.resume-button,.theme-toggle,.social-links { display:none !important; } }
 
+/* Admin pages */
+.admin-shell { min-height: 100svh; padding: 36px 24px 132px; position: relative; }
+.admin-page { max-width: 648px; margin: 0 auto; }
+.admin-nav { display: flex; gap: 16px; margin-bottom: 36px; border-bottom: 1px solid var(--stroke); padding-bottom: 16px; }
+.admin-nav-link { font-size: 14px; font-weight: 500; line-height: 20px; color: var(--text-muted); text-decoration: none; padding: 8px 0; }
+.admin-nav-link:hover, .admin-nav-link:focus-visible { color: var(--text); }
+.admin-nav-link.active { color: var(--accent); }
+.login-page { max-width: 400px; margin: 0 auto; }
+.login-page h1 { font: 500 24px/32px var(--font-sans); letter-spacing: 0; margin-bottom: 8px; }
+.login-page p { color: var(--text-muted); font-size: 16px; line-height: 24px; letter-spacing: -.011em; margin-bottom: 24px; }
+.login-error { margin-bottom: 16px; padding: 12px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid var(--accent); color: var(--accent); font-size: 14px; line-height: 20px; }
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.login-submit { width: 100%; margin-top: 8px; }
+.work-form { display: flex; flex-direction: column; gap: 24px; }
+.form-error { margin-bottom: 16px; padding: 12px; border-radius: 6px; background: color-mix(in srgb, #ef4444 10%, transparent); border: 1px solid #ef4444; color: #ef4444; font-size: 14px; line-height: 20px; }
+.collection-radio-group, .pagelayout-radio-group { display: flex; gap: 16px; flex-wrap: wrap; }
+.collection-radio, .pagelayout-radio { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }
+.collection-radio input, .pagelayout-radio input { width: 16px; height: 16px; accent-color: var(--accent); }
+.collection-radio:hover, .pagelayout-radio:hover { color: var(--accent); }
+.field-hint { margin: 0; color: var(--text-muted); font-size: 12px; line-height: 16px; }
+.admin-footer { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--stroke); display: flex; gap: 16px; font-size: 14px; line-height: 20px; }
+.admin-footer a { color: var(--text-muted); text-decoration: none; }
+.admin-footer a:hover { color: var(--text); }
+.work-form-submit { width: 100%; margin-top: 8px; }
+
