@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { CaseStudyApproach } from "@/components/case-study-approach"
 import { CaseStudyScrubber } from "@/components/case-study-scrubber"
 import type { Chapter } from "@/components/ui/chapter-scrubber"
@@ -35,8 +35,17 @@ function Gallery({
   label: string
 }) {
   const [index, setIndex] = useState(0)
+  const [enlarged, setEnlarged] = useState(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const total = images.length
   const current = images[index]
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (enlarged && !dialog.open) dialog.showModal()
+    if (!enlarged && dialog.open) dialog.close()
+  }, [enlarged])
 
   return (
     <div className={styles.gallery}>
@@ -64,8 +73,35 @@ function Gallery({
         </div>
       </div>
       <figure className={styles.figure}>
-        <Image src={current.src} alt={current.alt} width={648} height={400} sizes="(max-width: 720px) calc(100vw - 40px), 648px" />
+        <button type="button" className={styles.expand} aria-label={`Enlarge ${label} image`} onClick={() => setEnlarged(true)}>
+          <Image
+            className={styles.frame}
+            src={current.src}
+            alt={current.alt}
+            width={1296}
+            height={800}
+            unoptimized
+          />
+        </button>
       </figure>
+      <dialog
+        ref={dialogRef}
+        className={styles.lightbox}
+        aria-label={`Enlarged ${label} image`}
+        onClose={() => setEnlarged(false)}
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setEnlarged(false)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") setIndex((value) => Math.min(total - 1, value + 1))
+          if (event.key === "ArrowLeft") setIndex((value) => Math.max(0, value - 1))
+        }}
+      >
+        <button type="button" className={styles.lightboxClose} aria-label="Close enlarged image" onClick={() => setEnlarged(false)}>
+          <X aria-hidden="true" />
+        </button>
+        <Image className={styles.lightboxImage} src={current.src} alt={current.alt} width={1296} height={800} unoptimized />
+      </dialog>
     </div>
   )
 }
