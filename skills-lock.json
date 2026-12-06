@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": {
+    "brainstorming": {
+      "source": "pixel-point/toolcraft",
+      "commit": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "sourceType": "github",
+      "skillPath": "examples/ascii/.agents/skills/brainstorming/SKILL.md",
+      "computedHash": "8cc3f31b04df0130e2725a876e335798652e7c8b3689e4c08fb212763033fb11"
+    },
+    "browser": {
+      "source": "pixel-point/toolcraft",
+      "commit": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "sourceType": "github",
+      "skillPath": "examples/ascii/.agents/skills/browser/SKILL.md",
+      "computedHash": "dd80ddc4437a59fcaf5dbb34d1fc80fe9ee0e449fabc869abeac64cf77f6ed06"
+    },
+    "figma": {
+      "source": "pixel-point/toolcraft",
+      "commit": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "sourceType": "github",
+      "skillPath": "examples/ascii/.agents/skills/figma/SKILL.md",
+      "computedHash": "33acf89d60dce455390710720f6a8aff1394de0a252bc6f7bbf375772c2cc808"
+    },
+    "figma-implement-design": {
+      "source": "pixel-point/toolcraft",
+      "commit": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "sourceType": "github",
+      "skillPath": "examples/ascii/.agents/skills/figma-implement-design/SKILL.md",
+      "computedHash": "7b37f2887d6943cc85687d1079f0b385a53a169df258be66d511074cab57b75e"
+    },
+    "systematic-debugging": {
+      "source": "pixel-point/toolcraft",
+      "commit": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "sourceType": "github",
+      "skillPath": "examples/ascii/.agents/skills/systematic-debugging/SKILL.md",
+      "computedHash": "8efc1f41f605b85ecd2f1d4ee4f19b33eae04dd1e4d523b574534c771e7e8205"
+    },
+    "writing-plans": {
+      "source": "pixel-point/toolcraft",
+      "commit": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "sourceType": "github",
+      "skillPath": "examples/ascii/.agents/skills/writing-plans/SKILL.md",
+      "computedHash": "c82f60675defebbcf5bfad4d69f8fab0f8be327817295449d233b2e143093948"
+    }
+  }
+}

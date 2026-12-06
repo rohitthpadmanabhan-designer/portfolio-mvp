@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { ExperimentVideo } from "@/components/experiment-video"
 import { SiteHeader } from "@/components/site-header"
-import { experiments } from "@/data/experiments"
+import { experimentVideo, experiments } from "@/data/experiments"
 
 export const metadata: Metadata = {
   title: "Experiments",
@@ -13,6 +14,9 @@ export default function ExperimentsPage() {
     <div className="app-shell experiments-shell">
       <main className="content-rail experiments-rail">
         <SiteHeader variant="page" title="Experiments" follow={false} />
+        <figure className="experiments-feature">
+          <ExperimentVideo src={experimentVideo.src} label={experimentVideo.alt} />
+        </figure>
         <section className="experiments-mosaic" aria-label="Experiments">
           {experiments.map((item) => (
             <figure className={`experiments-tile experiments-tile-${item.area}`} key={item.id}>
