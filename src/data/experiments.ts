@@ -10,6 +10,8 @@ export type ExperimentVideo = {
   id: string
   type: "video"
   src: string
+  mobileSrc?: string
+  uncropped?: boolean
   alt: string
 }
 
@@ -26,6 +28,8 @@ export const experimentVideos: ExperimentVideo[] = [
     id: "dock-icons",
     type: "video",
     src: "/assets/experiments/dock-icons.mp4",
+    mobileSrc: "/assets/experiments/dock-icons-square.mp4",
+    uncropped: true,
     alt: "Interactive dark dock icon bar with colored hover glow states.",
   },
 ]
