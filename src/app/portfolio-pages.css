@@ -69,6 +69,23 @@
 .thoughts-rail { display:flex; flex-direction:column; gap:36px; }
 .experiments-shell { padding-bottom:148px; }
 .experiments-rail { display:flex; flex-direction:column; gap:36px; min-height:calc(100svh - 184px); }
+.experiments-feature {
+  position:relative;
+  width:100%;
+  margin:0;
+  overflow:hidden;
+  background:var(--surface-soft);
+  aspect-ratio:16 / 9;
+}
+.experiments-feature-video {
+  position:absolute;
+  inset:auto 0 0;
+  width:100%;
+  height:112%;
+  display:block;
+  object-fit:cover;
+  object-position:center bottom;
+}
 .experiments-mosaic {
   display:grid;
   flex:1 1 auto;
@@ -256,6 +273,7 @@
   .writing-folder,.reading-folder { width:159px; height:160px; }
   .writing-folder-scene,.reading-folder-scene { transform:scale(.798); transform-origin:top center; }
   .experiments-rail { min-height:0; }
+  .experiments-feature { aspect-ratio:16 / 10; }
   .experiments-mosaic {
     flex:none;
     grid-template-columns:1fr;
