@@ -319,13 +319,16 @@
   .listening-control:hover,
   .listening-control:focus-visible,
   .listening-control:active,
+  .story-mode-link:hover,
+  .story-mode-link:focus-visible,
+  .story-mode-link:active,
   .client-cell:hover .client-logo-motion,
   .client-cell:active .client-logo-motion,
   .work-card:hover,
   .work-card:focus-visible,
   .work-card:active { transform:none; }
 }
-@media print { .about-shell { padding-bottom:24px; } .dock,.scroll-fade,.resume-button,.theme-toggle,.social-links { display:none !important; } }
+@media print { .about-shell { padding-bottom:24px; } .dock,.scroll-fade,.resume-button,.theme-toggle,.social-links,.story-mode-link { display:none !important; } }
 
 /* Admin pages */
 .admin-shell { min-height: 100svh; padding: 36px 24px 132px; position: relative; }

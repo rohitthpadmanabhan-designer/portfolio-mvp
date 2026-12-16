@@ -9,6 +9,7 @@ import { getAmbientPlayer } from "@/lib/ambient-audio"
 export function SiteChrome() {
   const pathname = usePathname()
   const hideChrome = pathname.startsWith("/studio") || pathname.startsWith("/admin")
+  const storyMode = pathname === "/story" || pathname.startsWith("/story/")
 
   useEffect(() => {
     const player = getAmbientPlayer()
@@ -30,6 +31,7 @@ export function SiteChrome() {
   }, [hideChrome])
 
   if (hideChrome) return null
+  if (storyMode) return null
   return (
     <>
       <ScrollFade />

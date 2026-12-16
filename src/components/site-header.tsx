@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ListeningControl } from "@/components/listening-control";
 import { ResumeButton } from "@/components/resume-button";
 import { SocialLinks } from "@/components/social-links";
+import { StoryModeLink } from "@/components/story-mode-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type HeaderVariant = "home" | "page" | "about";
@@ -38,6 +39,7 @@ function IdentityRow() {
       <div className="header-tools">
         <SocialLinks />
         <ListeningControl />
+        <StoryModeLink />
         <ThemeToggle />
       </div>
     </div>
