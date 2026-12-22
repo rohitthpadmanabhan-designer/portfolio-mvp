@@ -86,6 +86,17 @@
   object-fit:cover;
   object-position:center bottom;
 }
+.experiments-feature.is-uncropped {
+  aspect-ratio:auto;
+}
+.experiments-feature-video.is-uncropped {
+  position:static;
+  inset:auto;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
 .experiments-mosaic {
   display:grid;
   flex:1 1 auto;
@@ -274,6 +285,8 @@
   .writing-folder-scene,.reading-folder-scene { transform:scale(.798); transform-origin:top center; }
   .experiments-rail { min-height:0; }
   .experiments-feature { aspect-ratio:16 / 10; }
+  .experiments-feature.is-uncropped { aspect-ratio:1 / 1; }
+  .experiments-feature-video.is-uncropped { height:100%; object-fit:cover; }
   .experiments-mosaic {
     flex:none;
     grid-template-columns:1fr;

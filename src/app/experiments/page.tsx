@@ -15,8 +15,16 @@ export default function ExperimentsPage() {
       <main className="content-rail experiments-rail">
         <SiteHeader variant="page" title="Experiments" follow={false} />
         {experimentVideos.map((video) => (
-          <figure className="experiments-feature" key={video.id}>
-            <ExperimentVideo src={video.src} label={video.alt} />
+          <figure
+            className={video.uncropped ? "experiments-feature is-uncropped" : "experiments-feature"}
+            key={video.id}
+          >
+            <ExperimentVideo
+              src={video.src}
+              mobileSrc={video.mobileSrc}
+              uncropped={video.uncropped}
+              label={video.alt}
+            />
           </figure>
         ))}
         <section className="experiments-mosaic" aria-label="Experiments">
