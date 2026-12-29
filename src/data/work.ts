@@ -19,6 +19,14 @@ export const featuredProjects = [
 
 export const sideProjects = [
   {
+    slug: "horizon",
+    name: "Horizon",
+    description: "From asking questions about a place to making decisions with its data.",
+    icon: "/assets/work/horizon/icon.svg",
+    href: "/work/horizon",
+    external: false,
+  },
+  {
     slug: "duntasks",
     name: "Duntasks",
     description: "DunTasks is a collaborative AI Native task manager built for fast-moving teams.",

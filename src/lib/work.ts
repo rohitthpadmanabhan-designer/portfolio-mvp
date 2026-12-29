@@ -87,7 +87,7 @@ const fallbackWork: WorkItem[] = [
     icon: project.icon,
     href: project.href,
     external: project.external,
-    pageLayout: "none" as const,
+    pageLayout: (project.slug === "horizon" ? "custom" : "none") as WorkPageLayout,
   })),
 ]
 
@@ -96,7 +96,11 @@ export async function getWorkItems(): Promise<WorkItem[]> {
   try {
     const rows = await sanityClient.fetch<SanityWork[]>(workIndexQuery)
     const items = rows.map(normalizeWork).filter((item): item is WorkItem => item !== null)
-    return items.length > 0 ? items : fallbackWork
+    if (items.length === 0) return fallbackWork
+    const horizon = fallbackWork.find((item) => item.slug === "horizon")
+    return items.some((item) => item.slug === "horizon") || !horizon
+      ? items
+      : [horizon, ...items]
   } catch {
     return fallbackWork
   }

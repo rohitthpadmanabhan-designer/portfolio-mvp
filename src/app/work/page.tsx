@@ -8,7 +8,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected work by Rohitth, including Upfront AUS, Governance Agent, DunTasks, and Buildyourkeys.",
+  description: "Selected work by Rohitth, including Upfront AUS, Governance Agent, Horizon, DunTasks, and Buildyourkeys.",
 }
 
 export default async function WorkPage() {
