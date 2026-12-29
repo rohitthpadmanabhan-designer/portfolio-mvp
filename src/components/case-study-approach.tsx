@@ -14,7 +14,18 @@ const destinations = [
   { name: "Perplexity", file: "avatar-turquoise", themed: false, url: "https://www.perplexity.ai/search?q=" },
 ] as const
 
-export function CaseStudyApproach({ prompt }: { prompt: () => string }) {
+function copyWithLegacyApi(text: string) {
+  const field = document.createElement("textarea")
+  field.value = text
+  field.style.position = "fixed"
+  field.style.opacity = "0"
+  document.body.append(field)
+  field.select()
+  document.execCommand("copy")
+  field.remove()
+}
+
+export function CaseStudyApproach({ prompt, copyPrompt = false }: { prompt: () => string; copyPrompt?: boolean }) {
   const { theme } = usePortfolioTheme()
 
   return (
@@ -22,21 +33,30 @@ export function CaseStudyApproach({ prompt }: { prompt: () => string }) {
       {destinations.map(({ name, file, themed, url }) => {
         const suffix = themed && theme === "dark" ? "-dark" : ""
         const src = `${ASSET_ROOT}/${file}${suffix}.png`
+        const needsPaste = copyPrompt && name === "Gemini"
 
         return (
           <Tooltip key={name}>
             <TooltipTrigger
-              aria-label={`Understand this case study with ${name}`}
+              aria-label={needsPaste ? `Copy the case study prompt and open ${name}` : `Understand this case study with ${name}`}
               className={styles.trigger}
               onClick={() => {
-                window.open(`${url}${encodeURIComponent(prompt())}`, "_blank", "noopener,noreferrer")
+                const text = prompt()
+                if (copyPrompt) {
+                  if (navigator.clipboard?.writeText) {
+                    void navigator.clipboard.writeText(text).catch(() => copyWithLegacyApi(text))
+                  } else {
+                    copyWithLegacyApi(text)
+                  }
+                }
+                window.open(needsPaste ? "https://gemini.google.com/app" : `${url}${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
               }}
             >
               <span className={styles.icon}>
                 <img src={src} alt="" width={16} height={16} />
               </span>
             </TooltipTrigger>
-            <TooltipContent>{name}</TooltipContent>
+            <TooltipContent>{needsPaste ? `Copy prompt, then paste in ${name}` : name}</TooltipContent>
           </Tooltip>
         )
       })}
